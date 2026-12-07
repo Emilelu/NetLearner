@@ -742,7 +742,7 @@ function drillFlatten(q) {
     text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
     textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
     leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario,
-    testletQuestions: v.testletQuestions, labFile: v.labFile, labTasks: v.labTasks, labChecks: v.labChecks,
+    testletQuestions: v.testletQuestions, labFile: v.labFile, labTasks: v.labTasks, labChecks: v.labChecks, labCheckNote: v.labCheckNote,
     variants: undefined
   });
 }
@@ -1375,6 +1375,7 @@ function renderOpts(q, selAns) {
     const labFile = q.labFile || v.labFile || '#';
     const tasks = q.labTasks || v.labTasks || [];
     const checks = q.labChecks || v.labChecks || [];
+    const checkNote = q.labCheckNote || v.labCheckNote || '';
     const done = selAns === 'done';
     LAB_CHECKS[q.id] = checks;
     const cfg = LAB_CFG[q.id] || '';
@@ -1384,7 +1385,8 @@ function renderOpts(q, selAns) {
       <ol class="lab-tasks">${tasks.map(x => `<li>${x}</li>`).join('')}</ol>`;
     if (checks.length) {
       html += `<div class="lab-verify">
-        <div class="lab-verify-title">配置校验（可选）：在设备上执行 <code>show running-config</code>，把输出粘进下面的框</div>
+        <div class="lab-verify-title">配置校验（${checks.length} 项）：在设备上执行 <code>show running-config</code>，把输出粘进下面的框</div>
+        ${checkNote ? `<div class="lab-check-note">${escLab(checkNote)}</div>` : ''}
         <textarea id="lab-cfg" class="lab-cfg" spellcheck="false" placeholder="Paste the output of show running-config here...">${escLab(cfg)}</textarea>
         <div class="lab-actions"><button class="btn btn-sm" onclick="labVerify('${q.id}')">⚙ 校验我的配置</button></div>
         ${res ? `<ul class="lab-checks">${res.map(r => `<li class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✅' : '❌'} ${escLab(r.label)}</li>`).join('')}</ul>` : ''}

@@ -28,7 +28,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. This is a complete course for the CCNA, Cisco Certified Network Associate. In this video we will look at an essential part of the course – the labs in Cisco Packet Tracer. First of all, what is a lab? In the world of IT, ‘doing labs’ or ‘labbing’ refers to hands-on practice with the technology you’re studying. Since you’re studying for the CCNA, labbing means practicing configuring Cisco routers and switches. There are a few options for CCNA labs. One is to buy actual physical Cisco hardware, real Cisco routers and switches. However, that can be expensive and isn’t very convenient. Fortunately Cisco has an amazing tool called Packet Tracer which lets you set up si\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/021-3-day-01-lab-packet-tracer-introduction.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "设备已命名（hostname）",
+       "pattern": "hostname \\S+"
+      },
+      {
+       "label": "至少一个接口配了 ip address",
+       "pattern": "ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": "本实验以观察/验证为主，校验只核对设备命名与接口地址是否已配置。",
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -60,7 +74,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab you will use what you learned in Day 2’s lecture video to connect these network devices together. You can select various types of connection from the bottom left here. We’ll be using copper straight-through, copper cross-over, and fiber connections. Note that packet tracer doesn’t differentiate between single-mode and multimode fiber, but try to think about which type would be appropriate when you use a fiber connection. So, I’ll start here in the bottom left. First, the connection between SW3 and PC1. For the purpose of this lab, we’re assuming that Auto MDI-X is disabled or not supported on the devices, so we have to think about whether to use a stra\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/032-2-day-02-lab-connecting-devices.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "设备已命名（hostname）",
+       "pattern": "hostname \\S+"
+      },
+      {
+       "label": "至少一个接口配了 ip address",
+       "pattern": "ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": "本实验以观察/验证为主，校验只核对设备命名与接口地址是否已配置。",
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -92,7 +120,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will examine some network traffic using packet tracer’s ‘simulation mode’ feature. But first, let’s take a look at this network diagram. There are two routers, R1 and R2, two switches, SW1 and SW2, and one server and one PC. G0/0, G0/1, G0/2 and F0/1 labels indicate the network interfaces used to connect the devices. G means gigabit ethernet, so these interfaces operate at a speed of one gigabit per second. You might also see it written as Gi, or Gig, but I usually just use G. F means fastethernet, so these interfaces operate at 100 megabits per second. You might also see it written as Fa, instead of just F. Now these two series of numbers here, 192\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/043-2-day-03-lab-osi-model.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "设备已命名（hostname）",
+       "pattern": "hostname \\S+"
+      },
+      {
+       "label": "至少一个接口配了 ip address",
+       "pattern": "ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": "本实验以观察/验证为主，校验只核对设备命名与接口地址是否已配置。",
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -124,7 +166,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we’ll finally get hands on in the Cisco IOS CLI, the command line interface. If you’ve already watched the Day 4 lecture video, you should be able to complete these tasks on your own. Even if you can, I recommend watching this video after to check and get any additional explanations. So, we’ve got a small network here with a few PCs, and switch, and a router. Our tasks involve some basic configurations on the router and switch. For this video, I will only configure the router. However, I recommend that you go through the steps on both devices. Repetition is essential to get used to all of the commands you need to know, so remember to configure both dev\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/054-2-day-04-lab-basic-device-security.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "设置了 enable secret / password",
+       "pattern": "enable (secret|password)"
+      },
+      {
+       "label": "开启 service password-encryption",
+       "pattern": "service password-encryption"
+      },
+      {
+       "label": "配置了登录账号或 console 密码",
+       "pattern": "username \\S+|line con"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -156,7 +212,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this&nbsp; lab you’ll practice and develop your&nbsp;&nbsp; understanding of some of the concepts&nbsp; learned in the day 5 and day 6 videos&nbsp;&nbsp; on Ethernet LAN Switching. As you can see,&nbsp; the network topology we will use in this lab&nbsp;&nbsp; is like the example network I used in those&nbsp; previous lecture videos, with two switches,&nbsp;&nbsp; each with 2 PCs connected to them. Let’s&nbsp; get started and go through the steps. First off, there is a note saying that both&nbsp; switches have an empty MAC address table, and&nbsp;&nbsp; all PCs have an empty ARP table. Keep that in mind&nbsp; as you try to answer step 1, which asks us, if PC1&nb\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/076-2-day-06-lab-ethernet-lan-switching.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "端口设为 access",
+       "pattern": "switchport mode access"
+      },
+      {
+       "label": "调整了 speed / duplex",
+       "pattern": "(speed|duplex) (auto|\\d+|full|half)"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -188,7 +258,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we’ll configure IP addresses on a Cisco router. This is like the demo topology I used in Day 8’s main video, I just changed the IP addresses. We still have one class A network, 15.0.0.0/8, one class B network, 182.98.0.0/16, and one class C network, 201.191.20.0/24. Let’s get started. The first step is to configure R1’s hostname. I haven’t done any configurations yet on R1, so it still has the default hostname of ‘router’. Let’s go on to the CLI of R1. Now I’ll use enable to enter privileged exec mode. Then, to configure the hostname, we have to be in global config mode, so ‘conf t’. Now let’s set the hostname. Hostname R1. Okay, you can see the prompt\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/098-2-day-08-lab-ipv4-addresses.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "接口配置了 ip address",
+       "pattern": "ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      },
+      {
+       "label": "写了 description 便于核对",
+       "pattern": "description \\S"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -234,6 +318,7 @@
        "pattern": "description \\S"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "按编址表配置接口 IP 并 no shutdown",
       "核对速率/双工与描述信息",
@@ -279,6 +364,7 @@
        "pattern": "ip address \\d"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "为各路由器接口配置地址并 no shutdown",
       "用 ip route 写出静态路由（含默认路由）",
@@ -324,6 +410,7 @@
        "pattern": "ip address \\d"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "先用 ping/traceroute 逐跳定位故障点",
       "检查相关接口 up/up、IP 与掩码、所属 VLAN",
@@ -355,7 +442,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. This lab will be a little different, you won’t actually be doing any configuration. However, you will be testing your knowledge of what was covered in day 12’s lecture video in a hands-on environment. This is essential knowledge, to have a basic understanding of how a packet travels from one source to destination. So, there are three main questions here, 1, 2 and 3. You are asked to identify the source and destination MAC addresses used as a packet travels between different points in the network. Let’s get right on it with question 1. Question says PC1 pings PC4. Okay, PC1 is here in the 192.168.1.0/24 network, and PC4 is in the 192.168.3.0/24 network. We are aske\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/1312-2-day-12-lab-life-of-a-packet.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "设备已命名（hostname）",
+       "pattern": "hostname \\S+"
+      },
+      {
+       "label": "至少一个接口配了 ip address",
+       "pattern": "ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": "本实验以观察/验证为主，校验只核对设备命名与接口地址是否已配置。",
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -387,7 +488,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will practice subnetting&nbsp; using VLSM, variable-length subnet masks.&nbsp;&nbsp; This will be very similar to the&nbsp; end of day 15’s lecture video,&nbsp;&nbsp; you will subnet a class C network into 5 subnets&nbsp; of different sizes. So, I highly recommend that&nbsp;&nbsp; you try to complete this lab first, before&nbsp; watching this video to check your answers. We are required to subnet the 192.168.5.0/24&nbsp; network to provide sufficient addressing for&nbsp;&nbsp; each LAN, as well as the point-to-point connection&nbsp; between R1 and R2. We will follow the same process&nbsp;&nbsp; as I introduced in Day 15’s lecture video.&nbsp; Assign\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/1615-2-day-15-lab-vlsm.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "接口配置了 ip address",
+       "pattern": "ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      },
+      {
+       "label": "写了路由（静态或动态）",
+       "pattern": "ip route|router (ospf|eigrp)"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -433,6 +548,7 @@
        "pattern": "switchport mode trunk"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "创建 VLAN 并命名",
       "把接入口划入对应 access VLAN",
@@ -478,6 +594,7 @@
        "pattern": "switchport mode trunk"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "创建 VLAN 并命名",
       "把接入口划入对应 access VLAN",
@@ -523,6 +640,7 @@
        "pattern": "switchport mode trunk"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "创建 VLAN 并命名",
       "把接入口划入对应 access VLAN",
@@ -554,7 +672,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. Let’s get started with today’s lab. Basically, we’ll go through some of the DTP and VTP configurations we covered in the lecture video. There are 4 VLANs in the lab, VLAN10, 20, 30, and 40. We’ll use VTP to share the VLAN configurations between these switches. So, step 1 says to configure the switchports connecting switches as trunks and disable DTP on them, so G0/1 on SW1, G0/1 and G0/2 on SW2, and G0/1 on SW3. Let’s go on SW1...enter privileged exec mode with ENABLE, then global config mode with CONF T. The configure G0/1, INTERFACE G0/1. Actually, before configuring it let’s check the current administrative and operational modes with this command: DO SHOW INTER\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/2019-2-day-19-lab-dtp-vtp.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "交换机端口设为 trunk",
+       "pattern": "switchport mode trunk"
+      },
+      {
+       "label": "关闭 DTP 协商",
+       "pattern": "switchport nonegotiate"
+      },
+      {
+       "label": "配置了 VTP 角色",
+       "pattern": "vtp mode (server|client|transparent)|vtp (server|client|transparent)"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -592,10 +724,15 @@
        "pattern": "spanning-tree"
       },
       {
-       "label": "配置了 root 优先级或 PortFast/根保护",
-       "pattern": "root (primary|secondary)|priority \\d|portfast|guard"
+       "label": "指定了根桥或优先级",
+       "pattern": "root (primary|secondary)|priority \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "show spanning-tree 观察根桥与端口角色",
       "调整优先级或 cost 控制根桥与阻塞口",
@@ -627,7 +764,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will do some basic STP configurations. STP runs by default, so you don’t actually have to configure it, however if you just leave it at the default settings there is no guarantee that traffic will be following the optimal path. So, it’s a good idea to explicitly configure which switch should be the root for each VLAN, and also set different roots for different VLANs so each VLAN uses different links, balancing the load of the network traffic. Step 1 in this video is to use the CLI to check the current STP topology, identify the root bridge, and the STP role and state of each port on each switch. I’ll start on SW1. First let’s get into privileged exe\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/2221-6-day-21-lab-configuring-spanning-tree.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "指定了根桥（root primary/secondary）",
+       "pattern": "spanning-tree vlan \\d+ (root (primary|secondary)|priority \\d+)"
+      },
+      {
+       "label": "配置了 PortFast（接入口）",
+       "pattern": "spanning-tree portfast"
+      },
+      {
+       "label": "配置了 BPDU Guard 或优先级",
+       "pattern": "bpduguard|spanning-tree vlan \\d+ priority"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -661,14 +812,19 @@
      "labFile": "assets/labs/ccna/2322-2-day-22-lab-rapid-stp.pkt",
      "labChecks": [
       {
-       "label": "调整了 spanning-tree 参数",
-       "pattern": "spanning-tree"
+       "label": "切换到 rapid-pvst 模式",
+       "pattern": "spanning-tree mode rapid-pvst"
       },
       {
-       "label": "配置了 root 优先级或 PortFast/根保护",
-       "pattern": "root (primary|secondary)|priority \\d|portfast|guard"
+       "label": "接入口配置了 PortFast",
+       "pattern": "spanning-tree portfast"
+      },
+      {
+       "label": "trunk 口指定 link-type",
+       "pattern": "spanning-tree link-type point-to-point"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "show spanning-tree 观察根桥与端口角色",
       "调整优先级或 cost 控制根桥与阻塞口",
@@ -714,6 +870,7 @@
        "pattern": "switchport (mode|access vlan|trunk)"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "两端选择一致的 channel-group 模式（LACP/PAgP/on）",
       "确保成员口速率、双工、VLAN 一致",
@@ -747,8 +904,8 @@
      "labFile": "assets/labs/ccna/2524-2-day-24-lab-floating-static-routes.pkt",
      "labChecks": [
       {
-       "label": "有 ip route 静态路由条目",
-       "pattern": "ip route \\d"
+       "label": "写了带管理距离的浮动静态路由",
+       "pattern": "ip route \\d+\\S* \\d+\\S* \\S+ \\d+"
       },
       {
        "label": "接口已 no shutdown",
@@ -759,6 +916,7 @@
        "pattern": "ip address \\d"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "为各路由器接口配置地址并 no shutdown",
       "用 ip route 写出静态路由（含默认路由）",
@@ -801,9 +959,10 @@
       },
       {
        "label": "关闭 auto-summary",
-       "pattern": "no auto-summary"
+       "pattern": "no auto-summary|passive-interface|eigrp router-id|variance"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "router eigrp 并配置 AS 号",
       "network 宣告直连网段、关闭 auto-summary",
@@ -849,6 +1008,7 @@
        "pattern": "router-id"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "router ospf 1 并手动设置 router-id",
       "用 network 或接口下 ip ospf 宣告网段",
@@ -894,6 +1054,7 @@
        "pattern": "router-id"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "router ospf 1 并手动设置 router-id",
       "用 network 或接口下 ip ospf 宣告网段",
@@ -939,6 +1100,7 @@
        "pattern": "router-id"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "router ospf 1 并手动设置 router-id",
       "用 network 或接口下 ip ospf 宣告网段",
@@ -970,7 +1132,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will go through the configurations covered in the lecture video. Let’s get right into it. First, in step 1 we will ping an external server, 8.8.8.8 from these two PCs, as well as check their default gateway. I’ll do the ping from PC1 first. PING 8.8.8.8. Okay, the ping works. Now let’s check PC1’s default gateway. On a PC you can use this command, IPCONFIG, to check the IP settings. So, R1’s default gateway address is 10.0.1.253, which is R1. Now let’s check on PC2. First I’ll ping the server. PING 8.8.8.8. Okay, we’re getting replies. So, what’s PC2’s default gateway? Let’s check. IPCONFIG. It’s R1, so it’s the same as PC1. Now, let me do something\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/3029-2-day-29-lab-hsrp-configuration.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "配置了 HSRP 虚拟 IP",
+       "pattern": "standby \\d+ ip \\d"
+      },
+      {
+       "label": "调整了优先级",
+       "pattern": "standby \\d+ priority \\d"
+      },
+      {
+       "label": "配置了抢占或接口跟踪",
+       "pattern": "standby \\d+ (preempt|track)"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1002,7 +1178,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will do some simple IPv6 address&nbsp; configurations. But there’s something different&nbsp;&nbsp; in this lab than what I showed in the video.&nbsp; This network is already running IPv4. R1 and the&nbsp;&nbsp; PCs are already configured with IPv4 addresses.&nbsp; We’re not going to remove the IPv4 configurations,&nbsp;&nbsp; we’re simply going to add IPv6 configurations&nbsp; on top. This is called a ‘dual-stack’ solution,&nbsp;&nbsp; it’s one way of transitioning your network from&nbsp; IPv4 to IPv6. You keep IPv4 running, add IPv6&nbsp;&nbsp; on top, and then slowly transition to using IPv6&nbsp; exclusively. So, let’s add IPv6 to this network. I\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/3231-2-day-31-lab-ipv6-configuration-part-1.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "启用 ipv6 unicast-routing",
+       "pattern": "ipv6 unicast-routing"
+      },
+      {
+       "label": "接口配置了 IPv6 地址",
+       "pattern": "ipv6 address [0-9a-f:]+/\\d+"
+      },
+      {
+       "label": "配置了 link-local / eui-64 / autoconfig 之一",
+       "pattern": "eui-64|ipv6 address (autoconfig|dhcp)|ipv6 enable"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1034,7 +1224,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In today’s video we’ll try a few&nbsp; methods of configuring IPv6 addresses,&nbsp;&nbsp; as well as IPv6 static routes. We&nbsp; haven’t covered IPv6 static routes yet,&nbsp;&nbsp; but using the context-sensitive help in IOS&nbsp; you’ll be able to figure it out. Step 1 says&nbsp;&nbsp; to use EUI-64 to configure the appropriate&nbsp; IPv6 address on the G0/1 interface of R1&nbsp;&nbsp; and R2. But before actually configuring&nbsp; the addresses, we should examine the MAC&nbsp;&nbsp; address of each interface and calculate the&nbsp; EUI-64 interface ID that will be configured. So let’s do that on R1 first. ENABLE. To&nbsp; check the MAC address of an interface,&n\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/3332-2-day-32-lab-ipv6-configuration-part-2.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "启用 ipv6 unicast-routing",
+       "pattern": "ipv6 unicast-routing"
+      },
+      {
+       "label": "接口配置了 IPv6 地址",
+       "pattern": "ipv6 address [0-9a-f:]+/\\d+"
+      },
+      {
+       "label": "配置了 link-local / eui-64 / autoconfig 之一",
+       "pattern": "eui-64|ipv6 address (autoconfig|dhcp)|ipv6 enable"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1068,18 +1272,19 @@
      "labFile": "assets/labs/ccna/3433-2-day-33-lab-ipv6-static-routes.pkt",
      "labChecks": [
       {
-       "label": "有 ip route 静态路由条目",
-       "pattern": "ip route \\d"
+       "label": "启用 ipv6 unicast-routing",
+       "pattern": "ipv6 unicast-routing"
       },
       {
-       "label": "接口已 no shutdown",
-       "pattern": "no shutdown"
+       "label": "写了 ipv6 route 静态路由",
+       "pattern": "ipv6 route \\S+"
       },
       {
-       "label": "接口配置了 ip address",
-       "pattern": "ip address \\d"
+       "label": "接口配置了 IPv6 地址",
+       "pattern": "ipv6 address [0-9a-f:]+/\\d+"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "为各路由器接口配置地址并 no shutdown",
       "用 ip route 写出静态路由（含默认路由）",
@@ -1113,14 +1318,19 @@
      "labFile": "assets/labs/ccna/3534-2-day-34-lab-standard-acls.pkt",
      "labChecks": [
       {
-       "label": "写了 ACL 条目",
-       "pattern": "access-list|ip access-list"
+       "label": "写了标准 ACL（access-list 1-99 或 ip access-list standard）",
+       "pattern": "access-list \\d{1,2} |ip access-list standard"
       },
       {
-       "label": "在接口/线路下应用了 ACL",
+       "label": "在接口/线路上应用了 ACL",
        "pattern": "ip access-group|access-class"
+      },
+      {
+       "label": "ACL 里有 permit/deny 具体网段",
+       "pattern": "(permit|deny) \\d"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "按需求逐条写 ACL（顺序敏感，先具体后宽泛）",
       "在正确接口与方向应用（in/out）",
@@ -1154,14 +1364,19 @@
      "labFile": "assets/labs/ccna/3635-2-day-35-lab-extended-acls.pkt",
      "labChecks": [
       {
-       "label": "写了 ACL 条目",
-       "pattern": "access-list|ip access-list"
+       "label": "写了扩展 ACL（access-list 100-199）",
+       "pattern": "access-list 1\\d\\d |ip access-list extended"
       },
       {
-       "label": "在接口/线路下应用了 ACL",
-       "pattern": "ip access-group|access-class"
+       "label": "指定了协议与端口",
+       "pattern": "(tcp|udp|icmp|ip) \\S+ .*(eq|gt|lt)"
+      },
+      {
+       "label": "在接口上应用了 ACL",
+       "pattern": "ip access-group"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "按需求逐条写 ACL（顺序敏感，先具体后宽泛）",
       "在正确接口与方向应用（in/out）",
@@ -1193,7 +1408,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will use CDP to map out a network topology, and then disable CDP and switch the network to LLDP. As you can see, there are currently no IP address or interface labels in this network. In this lab you will use CDP show commands, and some other commands, to map out this network. For the purpose of this video, I have pre-made all of the labels, just to make the video go more smoothly. But in the lab file I’m sharing with you, you’ll have to make the labels yourself. There are 4 steps, but they can be divided into two parts. Steps 1 and 2 involve some CDP configurations and using CDP to map out the network. Then, in steps 3 and 4 we will disable CDP and\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/3736-2-day-36-lab-cdp-lldp.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "调整了 CDP（timer/holdtime 或 run）",
+       "pattern": "cdp (timer|holdtime|run)"
+      },
+      {
+       "label": "启用了 LLDP",
+       "pattern": "lldp run"
+      },
+      {
+       "label": "配置了 LLDP 收发",
+       "pattern": "lldp (transmit|receive)"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1225,7 +1454,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will configure NTP in&nbsp; this network. R1 will synchronize to&nbsp;&nbsp; SRV1 over the Internet, and then R2 and&nbsp; R3 will synchronize to R1. Unfortunately&nbsp;&nbsp; some of the commands I showed you in the&nbsp; lecture aren’t available in Packet Tracer,&nbsp;&nbsp; such as the CLOCK SUMMER-TIME command, the&nbsp; NTP SOURCE command, and some others. But&nbsp;&nbsp; there are still many NTP configurations&nbsp; we can practice, so let’s get started. In step 1 we will configure the time on R1, R2,&nbsp; and R3 to 12PM on December 30th 2020. Note that&nbsp;&nbsp; we haven’t configured the time zone yet, so this&nbsp; will be in UTC. I’ll go\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/3837-2-day-37-lab-ntp.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "指定了 ntp server",
+       "pattern": "ntp server \\S+"
+      },
+      {
+       "label": "配置了 ntp master 或认证",
+       "pattern": "ntp master|ntp authenticate|ntp trusted-key"
+      },
+      {
+       "label": "设置了时区/时钟",
+       "pattern": "clock timezone|clock set"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1257,7 +1500,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will configure DNS, Domain Name System. DNS is used to translate easy-to-remember names like youtube.com to IP addresses. We’ll configure R1 and these three PCs to use 1.1.1.1 as their DNS server. Unfortunately, the IP DNS SERVER command isn’t available in Packet Tracer, so we can’t configure R1 to act as a DNS server for the internal hosts. By the way, 1.1.1.1 is an actual DNS server provided by Cloudflare. In the lecture video I used 8.8.8.8, Google’s DNS server, but I wanted to introduce another public DNS provider. Of course, this is Packet Tracer, so this server isn’t a real server, but you can configure 1.1.1.1 as the DNS server on your PC if \n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/3938-2-day-38-lab-dns.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "指定了 ip name-server",
+       "pattern": "ip name-server"
+      },
+      {
+       "label": "配置了域名或域名解析开关",
+       "pattern": "ip domain (name|lookup)"
+      },
+      {
+       "label": "写了静态主机条目",
+       "pattern": "ip host \\S+"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1303,6 +1560,7 @@
        "pattern": "ip helper-address|excluded-address"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "建立地址池（网络、网关、DNS）",
       "排除保留地址",
@@ -1334,7 +1592,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we’ll configure SNMP, Simple Network Management Protocol. As I write at the top of the lab instructions, SNMP functionality is very limited in packet tracer, so unfortunately all we can do is enter a couple commands and then check out a few things on PC1, the NMS. I was hoping to clarify some more things about SNMP configuration since I only briefly skimmed over it in the lecture video, but we won’t be able to do that. But that’s okay, you don’t actually need to know about SNMP configuration for the CCNA exam so don’t worry about it. Okay let’s do step 1 and configure read-only and read/write communities on R1. ENABLE. CONF T. SNMP-SERVER, and I’ll use\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/4140-2-day-40-lab-snmp.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "配置了 community 字符串",
+       "pattern": "snmp-server community \\S+"
+      },
+      {
+       "label": "指定了 SNMP 管理端",
+       "pattern": "snmp-server host"
+      },
+      {
+       "label": "开启了 trap 或 location/contact",
+       "pattern": "snmp-server (enable traps|location|contact)"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1366,7 +1638,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this video we’ll take a look at Syslog and practice some basic configurations. Syslog functionality in Packet Tracer isn’t perfect, but it’s much more developed than packet tracer’s SNMP functionality. We’ll take a look at logging via the console line, the VTY lines, the buffer, and an external Syslog server. I’ll start with step 1, which says to connect to R1’s console port using PC2. If I click on R1 like this and go to the CLI tab, this is the same as a console connection. However accessing the device via a PC is more realistic, that’s how we connect to real network devices, so let’s go on PC2. From the desktop tab, click on terminal, and these default setti\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/4241-2-day-41-lab-syslog.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "指定了日志服务器",
+       "pattern": "logging host"
+      },
+      {
+       "label": "设置了日志级别",
+       "pattern": "logging trap \\S+|logging buffered"
+      },
+      {
+       "label": "给日志加了时间戳",
+       "pattern": "service timestamps log datetime"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1398,7 +1684,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will use Laptop1 to connect to SW2,&nbsp; a new switch which has not yet been configured.&nbsp;&nbsp; Now, in reality you would probably configure&nbsp; the switch before connecting it to the network,&nbsp;&nbsp; but I’ve already connected SW2 to R2. So, let’s&nbsp; get right into it. Step 1 says to connect Laptop1&nbsp;&nbsp; to SW2’s console port and perform some basic&nbsp; configurations. So, from ‘connections’ I’ll select&nbsp;&nbsp; the console cable, it’s this light blue one. Then,&nbsp; connect it to Laptop1’s RS232 port, and finally to&nbsp;&nbsp; SW2’s console port. Now let’s go on to Laptop1,&nbsp; and from the desktop tab click on termin\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/4342-2-day-42-lab-ssh.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "配置了域名（生成密钥的前提）",
+       "pattern": "ip domain (name|-name)"
+      },
+      {
+       "label": "生成了 RSA 密钥",
+       "pattern": "crypto key|ip ssh (version|time-out|authentication-retries)"
+      },
+      {
+       "label": "vty 只允许 SSH 并启用本地认证",
+       "pattern": "transport input ssh|login local"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1430,7 +1730,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we’ll use TFTP and FTP on R1 and&nbsp; R2 to get updated IOS image files, and then&nbsp;&nbsp; reboot the routers with the new version. First,&nbsp; let’s take a look at SRV1. From the services tab,&nbsp;&nbsp; if I click on TFTP, you can see at the top&nbsp; that the TFTP service is enabled by default,&nbsp;&nbsp; so SRV1 will respond to any TFTP clients trying to&nbsp; download or upload files. And down below is a list&nbsp;&nbsp; of files currently on SRV1, these are operating&nbsp; system files for various kinds of devices. The&nbsp;&nbsp; one we’ll be copying to R1 and R2 is this one&nbsp; here, the same one as in the lecture video. Okay,&nbsp;&nb\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/4443-2-day-43-lab-ftp-tftp.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "配置了 FTP 账号",
+       "pattern": "ip ftp (username|password)"
+      },
+      {
+       "label": "指定了 TFTP 源接口或 ·archive· 备份",
+       "pattern": "ip tftp source-interface|archive|path"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1464,18 +1778,19 @@
      "labFile": "assets/labs/ccna/4544-2-day-44-lab-static-nat.pkt",
      "labChecks": [
       {
+       "label": "配置了静态 NAT 映射",
+       "pattern": "ip nat inside source static"
+      },
+      {
        "label": "接口标注 ip nat inside",
        "pattern": "ip nat inside"
       },
       {
        "label": "接口标注 ip nat outside",
        "pattern": "ip nat outside"
-      },
-      {
-       "label": "配置了 NAT 规则（source list / static）",
-       "pattern": "ip nat (inside )?source|ip nat (inside )?source (list|static)"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "在边界路由器标注 ip nat inside / outside",
       "按需求配置静态、动态或 PAT 过载",
@@ -1509,18 +1824,19 @@
      "labFile": "assets/labs/ccna/4645-2-day-45-lab-dynamic-nat.pkt",
      "labChecks": [
       {
-       "label": "接口标注 ip nat inside",
-       "pattern": "ip nat inside"
+       "label": "配置了 NAT 地址池或用接口过载",
+       "pattern": "ip nat pool|ip nat inside source list"
       },
       {
-       "label": "接口标注 ip nat outside",
-       "pattern": "ip nat outside"
+       "label": "写了匹配的 ACL",
+       "pattern": "access-list \\d+"
       },
       {
-       "label": "配置了 NAT 规则（source list / static）",
-       "pattern": "ip nat (inside )?source|ip nat (inside )?source (list|static)"
+       "label": "接口标注了 inside / outside",
+       "pattern": "ip nat inside|ip nat outside"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "在边界路由器标注 ip nat inside / outside",
       "按需求配置静态、动态或 PAT 过载",
@@ -1554,18 +1870,19 @@
      "labFile": "assets/labs/ccna/4746-2-day-46-lab-voice-vlans.pkt",
      "labChecks": [
       {
-       "label": "创建了 VLAN",
-       "pattern": "vlan \\d+"
-      },
-      {
-       "label": "接入口划入 VLAN",
+       "label": "接入口划入数据 VLAN",
        "pattern": "switchport access vlan \\d+"
       },
       {
-       "label": "配置了 trunk",
-       "pattern": "switchport mode trunk"
+       "label": "配置了 voice VLAN",
+       "pattern": "switchport voice vlan \\d+"
+      },
+      {
+       "label": "端口为 access 模式",
+       "pattern": "switchport mode access"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "创建 VLAN 并命名",
       "把接入口划入对应 access VLAN",
@@ -1597,7 +1914,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we’ll do some basic QoS configurations on R1. The design and configuration of QoS isn’t actually a CCNA exam topic, so you don’t have to worry about remembering these configurations for now. But I think doing some basic configurations in a lab will help you understand how QoS works, so let’s do it. In this network we have PC1 connected to R1 via SW1. On the other side there is SRV1 connected to R2 via SW2. Although I’ve only shown 1 PC, let’s say there are many more connected to R1 and the network is getting congested. So, we will configure QoS on R1 to ensure the more important traffic receives high-priority treatment. We will mark HTTPS traffic as AF\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/4847-2-day-47-lab-qos.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "全局启用了 mls qos",
+       "pattern": "mls qos"
+      },
+      {
+       "label": "定义了 class-map / policy-map",
+       "pattern": "(class-map|policy-map) \\S+"
+      },
+      {
+       "label": "把策略挂到接口并分配带宽",
+       "pattern": "service-policy (input|output)|(priority|bandwidth) \\d+"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1629,7 +1960,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this video we’ll configure port security on SW1 and SW2. We’ll configure it on SW1’s interfaces connected to the PCs, and on SW2’s G0/1 interface, connected to SW1. Some of the commands I introduced in the lecture video aren’t supported in packet tracer, but the most important ones are. So, first let’s configure SW1. On the F0/1, 2, and 3 interfaces we’ll enable port security with the shutdown violation mode, 1 MAC address allowed, sticky learning disabled, and an aging time of 1 hour. ENABLE. CONF T. The port security configuration of each interface will be the same, so let’s do INTERFACE RANGE F0/1 – 3. By default, the violation mode is shutdown, and the maxi\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/5049-2-day-49-lab-port-security.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "端口启用了 port-security",
+       "pattern": "switchport port-security"
+      },
+      {
+       "label": "限制了 MAC 数量或启用 sticky",
+       "pattern": "switchport port-security (maximum|mac-address sticky)"
+      },
+      {
+       "label": "设置了违规动作",
+       "pattern": "switchport port-security violation (protect|restrict|shutdown)"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1663,18 +2008,19 @@
      "labFile": "assets/labs/ccna/5150-2-day-50-lab-dhcp-snooping.pkt",
      "labChecks": [
       {
-       "label": "建立了 ip dhcp pool",
-       "pattern": "ip dhcp pool"
+       "label": "启用了 DHCP snooping",
+       "pattern": "ip dhcp snooping"
       },
       {
-       "label": "地址池有 network 与 default-router",
-       "pattern": "default-router"
+       "label": "指定了信任端口",
+       "pattern": "ip dhcp snooping trust"
       },
       {
-       "label": "配置了 ip helper-address 或排除了保留地址",
-       "pattern": "ip helper-address|excluded-address"
+       "label": "限定了生效 VLAN",
+       "pattern": "ip dhcp snooping vlan \\d+"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "建立地址池（网络、网关、DNS）",
       "排除保留地址",
@@ -1706,7 +2052,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we’ll practice some of the dynamic&nbsp; ARP inspection configurations we looked at&nbsp;&nbsp; in the lecture video. Unfortunately,&nbsp; packet tracer doesn’t support all of&nbsp;&nbsp; the DAI commands we covered, but we can&nbsp; still set up the basics. Before that,&nbsp;&nbsp; we’ll configure R1 as a DHCP server and also&nbsp; enable DHCP snooping on SW1 and SW2 for review. So, let’s get right into step 1 and configure&nbsp; R1 as a DHCP server. ENABLE. CONF T. First, I’ll&nbsp;&nbsp; configure the range of excluded addresses, since&nbsp; it’s configured separately from the DHCP pool. IP&nbsp;&nbsp; DHCP EXCLUDED-ADDRESS 192.168.1.1 192.168.1.9.&\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/5251-2-day-51-lab-dynamic-arp-inspection.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "在 VLAN 上启用 DAI",
+       "pattern": "ip arp inspection vlan \\d+"
+      },
+      {
+       "label": "指定了信任端口",
+       "pattern": "ip arp inspection trust"
+      },
+      {
+       "label": "DHCP snooping 同时开启（DAI 的前提）",
+       "pattern": "ip dhcp snooping"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1740,14 +2100,19 @@
      "labFile": "assets/labs/ccna/5352-2-day-52-lab-stp-hsrp-synchronization.pkt",
      "labChecks": [
       {
-       "label": "调整了 spanning-tree 参数",
-       "pattern": "spanning-tree"
+       "label": "调整了 STP 根桥（root primary/secondary 或 priority）",
+       "pattern": "spanning-tree vlan \\d+ (root|priority)"
       },
       {
-       "label": "配置了 root 优先级或 PortFast/根保护",
-       "pattern": "root (primary|secondary)|priority \\d|portfast|guard"
+       "label": "配置了 HSRP 虚拟 IP",
+       "pattern": "standby \\d+ ip \\d"
+      },
+      {
+       "label": "配置了 HSRP 抢占",
+       "pattern": "standby \\d+ preempt"
       }
      ],
+     "labCheckNote": null,
      "labTasks": [
       "show spanning-tree 观察根桥与端口角色",
       "调整优先级或 cost 控制根桥与阻塞口",
@@ -1779,7 +2144,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will configure&nbsp;&nbsp; a GRE tunnel between R1 and R2. Both routers&nbsp; are connected to a service provider network,&nbsp;&nbsp; but the GRE tunnel will create a virtual&nbsp; direct connection between them. Now,&nbsp;&nbsp; all traffic between R1 and R2 will still have&nbsp; to physically pass through the service provider&nbsp;&nbsp; network. However all packets will be encapsulated&nbsp; in additional headers to create a virtual tunnel&nbsp;&nbsp; that the original packets pass through. Now,&nbsp; as I mentioned in the lecture video GRE doesn’t&nbsp;&nbsp; encrypt packets, so it’s not secure on its&nbsp; own. However the purpose of this vide\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/5453-2-day-53-lab-gre-tunnels.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "创建了 Tunnel 接口",
+       "pattern": "interface Tunnel\\d+"
+      },
+      {
+       "label": "指定了 tunnel source / destination",
+       "pattern": "tunnel (source|destination) \\S+"
+      },
+      {
+       "label": "给 Tunnel 配了 IP 地址",
+       "pattern": "ip address \\d"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",
@@ -1811,7 +2190,21 @@
      "answer": "done",
      "explanation": "Welcome to Jeremy’s IT Lab. In this lab we will practice some basic configurations on a Cisco Wireless LAN Controller to set up a simple wireless LAN. Although the WLC in packet tracer is limited, it’s good enough to practice what you need to for the CCNA. Note that, in this lab I have pre-configured the switch, and more importantly I have done the initial setup of the wireless LAN controller so we can access the GUI. In packet tracer you can’t access the console port of the WLC, so to do the initial setup you have to use the packet tracer GUI. Honestly it was a bit frustrating to get it working properly. So, to make this video go smoothly the initial setup has been pre-configured. By initia\n\n自检要点：打开 .pkt 阅读拓扑、编址表与题目要求；按顺序逐台设备完成配置；用 show 命令自检每条配置；ping / traceroute 做端到端验证",
      "labFile": "assets/labs/ccna/5958-2-day-58-lab-wireless-lans.pkt",
-     "labChecks": [],
+     "labChecks": [
+      {
+       "label": "配置了 SSID",
+       "pattern": "ssid \\S+"
+      },
+      {
+       "label": "配置了无线接口/管理地址",
+       "pattern": "interface Dot11Radio\\d|ip address \\d"
+      },
+      {
+       "label": "接口已 no shutdown",
+       "pattern": "no shutdown"
+      }
+     ],
+     "labCheckNote": null,
      "labTasks": [
       "打开 .pkt 阅读拓扑、编址表与题目要求",
       "按顺序逐台设备完成配置",

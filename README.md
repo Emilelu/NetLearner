@@ -79,7 +79,8 @@ Cisco（CCNA 200-301 / CCNP ENCOR 350-401）和 Huawei（HCIA-Datacom / HCIP-Dat
 - 答完立刻揭示对错、正确答案与解析，形成即时反馈；错题自动进错题本。
 - 进度（第 N / M 题、已答、正确率）存在 `localStorage` 的 `nl_drill`，关掉浏览器再回来可「继续上次」。
 - 多选题/填空题/配对题先作答、再点「确认答案」揭示；单选题点了就判，不自动跳题。
-- 实验题在刷题模式下同样可下载 .pkt 并贴 `show running-config` 做配置校验。
+- 实验题在刷题模式下同样可下载 .pkt 并贴 `show running-config` 做配置校验：48 个实验全部带 3 条按主题定制的校验项（含 4 个以观察为主的实验用结构性校验，并附说明）。
+- 校验规则自检：`node scripts/verify-lab-checks.js`（喂正确配置要求全绿、喂空配置要求被拦）。
 
 ---
 
