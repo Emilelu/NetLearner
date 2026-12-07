@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "lastUpdated": "2026-05-26",
+  "version": 6,
+  "lastUpdated": "2026-12-07",
   "exams": [
     {
       "id": "ccna-level-demo",
@@ -12,12 +12,12 @@
       "questionCount": 15,
       "timeLimit": 0,
       "weightings": {
-        "Network Fundamentals": 0.20,
-        "Network Access": 0.20,
+        "Network Fundamentals": 0.2,
+        "Network Access": 0.2,
         "IP Connectivity": 0.25,
-        "IP Services": 0.10,
+        "IP Services": 0.1,
         "Security Fundamentals": 0.15,
-        "Automation": 0.10
+        "Automation": 0.1
       }
     },
     {
@@ -30,12 +30,48 @@
       "questionCount": 100,
       "timeLimit": 120,
       "weightings": {
-        "Network Fundamentals": 0.20,
-        "Network Access": 0.20,
+        "Network Fundamentals": 0.2,
+        "Network Access": 0.2,
         "IP Connectivity": 0.25,
-        "IP Services": 0.10,
+        "IP Services": 0.1,
         "Security Fundamentals": 0.15,
-        "Automation": 0.10
+        "Automation": 0.1
+      }
+    },
+    {
+      "id": "ccna-dump-level",
+      "title": "CCNA (200-301) 全题库 · 水平测试 · 20题",
+      "type": "level-test",
+      "target": "CCNA",
+      "vendor": "cisco",
+      "poolFile": "ccna-full-pool",
+      "questionCount": 20,
+      "timeLimit": 0,
+      "weightings": {
+        "Network Fundamentals": 0.2,
+        "Network Access": 0.2,
+        "IP Connectivity": 0.25,
+        "IP Services": 0.1,
+        "Security Fundamentals": 0.15,
+        "Automation": 0.1
+      }
+    },
+    {
+      "id": "ccna-dump-mock-1",
+      "title": "CCNA (200-301) 全题库 · 模拟考试 · 100题",
+      "type": "mock-exam",
+      "target": "CCNA",
+      "vendor": "cisco",
+      "poolFile": "ccna-full-pool",
+      "questionCount": 100,
+      "timeLimit": 120,
+      "weightings": {
+        "Network Fundamentals": 0.2,
+        "Network Access": 0.2,
+        "IP Connectivity": 0.25,
+        "IP Services": 0.1,
+        "Security Fundamentals": 0.15,
+        "Automation": 0.1
       }
     },
     {
@@ -49,10 +85,10 @@
       "timeLimit": 0,
       "weightings": {
         "Architecture": 0.15,
-        "Virtualization": 0.10,
-        "Infrastructure": 0.30,
-        "Network Assurance": 0.10,
-        "Security": 0.20,
+        "Virtualization": 0.1,
+        "Infrastructure": 0.3,
+        "Network Assurance": 0.1,
+        "Security": 0.2,
         "Automation": 0.15
       }
     },
@@ -67,10 +103,10 @@
       "timeLimit": 120,
       "weightings": {
         "Architecture": 0.15,
-        "Virtualization": 0.10,
-        "Infrastructure": 0.30,
-        "Network Assurance": 0.10,
-        "Security": 0.20,
+        "Virtualization": 0.1,
+        "Infrastructure": 0.3,
+        "Network Assurance": 0.1,
+        "Security": 0.2,
         "Automation": 0.15
       }
     },
@@ -84,12 +120,12 @@
       "questionCount": 15,
       "timeLimit": 0,
       "weightings": {
-        "Network Fundamentals": 0.10,
-        "Ethernet Switching": 0.20,
+        "Network Fundamentals": 0.1,
+        "Ethernet Switching": 0.2,
         "IP Routing": 0.25,
         "Network Security": 0.15,
-        "WLAN": 0.10,
-        "Network Management": 0.10,
+        "WLAN": 0.1,
+        "Network Management": 0.1,
         "Data Center": 0.05,
         "Campus Network": 0.05
       }
@@ -104,12 +140,12 @@
       "questionCount": 60,
       "timeLimit": 120,
       "weightings": {
-        "Network Fundamentals": 0.10,
-        "Ethernet Switching": 0.20,
+        "Network Fundamentals": 0.1,
+        "Ethernet Switching": 0.2,
         "IP Routing": 0.25,
         "Network Security": 0.15,
-        "WLAN": 0.10,
-        "Network Management": 0.10,
+        "WLAN": 0.1,
+        "Network Management": 0.1,
         "Data Center": 0.05,
         "Campus Network": 0.05
       }
@@ -126,7 +162,7 @@
       "weightings": {
         "BGP": 0.17,
         "OSPF": 0.16,
-        "Route Control": 0.10,
+        "Route Control": 0.1,
         "Multicast": 0.09,
         "Network Security": 0.09,
         "IS-IS": 0.08,
@@ -151,7 +187,7 @@
       "weightings": {
         "BGP": 0.17,
         "OSPF": 0.16,
-        "Route Control": 0.10,
+        "Route Control": 0.1,
         "Multicast": 0.09,
         "Network Security": 0.09,
         "IS-IS": 0.08,

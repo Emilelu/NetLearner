@@ -75,6 +75,7 @@ class ExamEngine {
       return aParts === uParts;
     }
     if (t === 'fill') return ua.trim().toLowerCase() === (q.answer || '').trim().toLowerCase();
+    if (t === 'lab') return ua === 'done';
     if (t === 'testlet') {
       // testlet的答案是一个数组，每个子题一个答案
       try {
@@ -159,7 +160,7 @@ class ExamEngine {
 
   _makeWrong(q, ua) {
     return {
-      id: q.id, questionText: q.text, options: q.options,
+      id: q.id, questionText: q.text, options: q.options, image: q.image,
       correctAnswer: q.answer, userAnswer: ua, explanation: q.explanation,
       domain: q.domain, difficulty: q.difficulty, source: q.source || this.mode,
       tags: q.tags || [], timestamp: Date.now(),
@@ -184,8 +185,8 @@ class ExamEngine {
    */
   static get TYPE_WEIGHTINGS() {
     return {
-      // CCNA 200-301 真实题型分布：~100题/120min, 单选40% 多选25% 拖拽排序15% 拖拽匹配10% 填空5% 场景5%
-      'CCNA':        { single:0.40, multiple:0.25, drag:0.15, match:0.10, fill:0.05, testlet:0.05 },
+      // CCNA 200-301 真实题型分布：~100题/120min, 单选38% 多选24% 拖拽排序14% 拖拽匹配10% 填空5% 场景5% 实验4%
+      'CCNA':        { single:0.38, multiple:0.24, drag:0.14, match:0.10, fill:0.05, testlet:0.05, lab:0.04 },
       // CCNP ENCOR 350-401: 单选35% 多选25% 拖拽排序15% 拖拽匹配10% 填空10% 场景5%
       'CCNP ENCOR':  { single:0.35, multiple:0.25, drag:0.15, match:0.10, fill:0.10, testlet:0.05 },
       // HCIA-Datacom: 单选45% 多选25% 判断20% 拖拽10%
@@ -200,7 +201,7 @@ class ExamEngine {
    */
   static get LEVEL_TEST_WEIGHTINGS() {
     return {
-      'CCNA':        { single:0.60, multiple:0.40 },
+      'CCNA':        { single:0.55, multiple:0.25, drag:0.08, match:0.06, fill:0.04, lab:0.02 },
       'CCNP ENCOR':  { single:0.55, multiple:0.45 },
       'HCIA':        { single:0.65, multiple:0.35 },
       'HCIP':        { single:0.55, multiple:0.45 },
@@ -274,6 +275,7 @@ class ExamEngine {
               result.push({ ...q, text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
                 textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
                 leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario, testletQuestions: v.testletQuestions,
+                labFile: v.labFile, labTasks: v.labTasks,
                 variants: undefined });
             } else {
               result.push({ ...q, variants: undefined });
@@ -310,6 +312,7 @@ class ExamEngine {
               result.push({ ...q, text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
                 textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
                 leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario, testletQuestions: v.testletQuestions,
+                labFile: v.labFile, labTasks: v.labTasks,
                 variants: undefined });
               domainPicked++;
             }
@@ -328,6 +331,7 @@ class ExamEngine {
               result.push({ ...q, text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
                 textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
                 leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario, testletQuestions: v.testletQuestions,
+                labFile: v.labFile, labTasks: v.labTasks,
                 variants: undefined });
               domainPicked++;
             }

@@ -3,7 +3,7 @@
  *
  * 版本号用于缓存爆破
  */
-const APP_VER = 'v4.1-20260526';
+const APP_VER = 'v4.2-20261207';
 
 /* ============================================================
    Data Loading (with cache busting)
@@ -146,7 +146,7 @@ function resetLT() {
       <h3 class="vendor-heading">${label}</h3>
       <div class="card-grid">
         ${groups[v].map(e =>
-          `<div class="card card-feature" onclick="startLT('${e.target}')">
+          `<div class="card card-feature" onclick="startLT('${e.target}','${e.id}')">
             <div class="icon">▣</div><h3>${e.title}</h3>
             <p>水平测试 · 快速摸底</p>
           </div>`
@@ -184,7 +184,7 @@ function filterLT(v) {
       <h3 class="vendor-heading">${label}</h3>
       <div class="card-grid">
         ${exams.map(e =>
-          `<div class="card card-feature" onclick="startLT('${e.target}')">
+          `<div class="card card-feature" onclick="startLT('${e.target}','${e.id}')">
             <div class="icon">▣</div><h3>${e.title}</h3>
             <p>水平测试 · 快速摸底</p>
           </div>`
@@ -195,10 +195,13 @@ function filterLT(v) {
   container.innerHTML = html;
 }
 
-async function startLT(target) {
+async function startLT(target, examId) {
   if (!examMetaCache) return;
   const lts = examMetaCache.exams.filter(e => e.type === 'level-test');
-  const match = lts.find(e => e.target === target);
+  // examId 优先：同一个 target 可能挂多套池（官方池 / 真题池），按 id 精确定位
+  const match = examId
+    ? lts.find(e => e.id === examId)
+    : lts.find(e => e.target === target);
   if (!match) { toast(target + ' 暂未开放'); return; }
 
   // 大池抽取模式
@@ -418,7 +421,8 @@ function renderQ() {
 
   const dc = domainClass(q.domain);
   const ans = engine.getAns(q.id);
-  const typeLabel = { single:'单选题', multiple:'多选题', fill:'填空题', drag:'拖拽题', boolean:'判断题' };
+  const typeLabel = { single:'单选题', multiple:'多选题', fill:'填空题', drag:'拖拽题', boolean:'判断题',
+                      match:'配对题', testlet:'场景题', lab:'实验题' };
 
   let optsHtml = renderOpts(q, ans);
   
@@ -731,6 +735,7 @@ function renderWA() {
         <span style="font-size:12px;color:var(--text-muted)">${i.reviewCount||0}次复习</span>
       </div>
       <div class="q-text" style="font-size:14px">${i.questionText}</div>
+      ${qImage(i)}
       <div class="wa-display wa-user">❌ 你的答案: ${i.userAnswer ? i.options.find(o=>o.startsWith(i.userAnswer+'.'))||i.userAnswer : '未答'}</div>
       <div class="wa-display wa-correct">✅ 正确答案: ${i.options.find(o=>o.startsWith(i.correctAnswer+'.'))||i.correctAnswer}</div>
       <p style="font-size:13px;color:var(--text-secondary);margin:6px 0;line-height:1.6">${i.explanation}</p>
@@ -840,18 +845,24 @@ function setLang(l) {
   }
 }
 
+function qImage(q) {
+  if (!q || !q.image) return '';
+  return `<div class="q-image"><img src="${q.image}" alt="题目图示" loading="lazy"></div>`;
+}
+
 function qText(q) {
   const lang = getLang();
   // testlet 题不需要单独的题干，文本在 renderOpts 里处理
   if (q.type === 'testlet') return '';
+  const img = qImage(q);
   if (lang === 'bilingual') {
     const en = q.textEn || q.text;
     const cn = q.textCn || en;
     if (en !== cn) {
-      return `<div class="q-text-en">${en}</div><div class="q-text-cn">${cn}</div>`;
+      return `<div class="q-text-en">${en}</div><div class="q-text-cn">${cn}</div>${img}`;
     }
   }
-  return `<div class="q-text">${q.textEn || q.text}</div>`;
+  return `<div class="q-text">${q.textEn || q.text}</div>${img}`;
 }
 
 function renderOpts(q, selAns) {
@@ -975,9 +986,25 @@ function renderOpts(q, selAns) {
       <button class="btn btn-sm" onclick="resetDrag('${q.id}')">↺ 重置</button>
     </div>`;
     html += `<div style="font-size:12px;color:var(--text-muted);margin-top:6px;text-align:center">点击选中项目，再用上下按钮移动；或直接拖拽到目标位置</div>`;
+  } else if (t === 'lab') {
+    const v = (q.variants && q.variants[0]) || {};
+    const labFile = q.labFile || v.labFile || '#';
+    const tasks = q.labTasks || v.labTasks || [];
+    const done = selAns === 'done';
+    html = `<div class="lab-box">
+      <a class="lab-dl" href="${labFile}" download>⬇ 下载实验文件 .pkt</a></a>
+      <ol class="lab-tasks">${tasks.map(x => `<li>${x}</li>`).join('')}</ol>
+      <div class="lab-actions">
+        <button class="btn btn-sm ${done?'btn-primary':''}" onclick="labMark('${q.id}','done')">✓ 我已完成实验</button>
+        <button class="btn btn-sm ${!done&&selAns!==null?'btn-primary':''}" onclick="labMark('${q.id}','')">✕ 还没做完</button>
+      </div>
+      <div class="lab-note">实验题为自评型：在 Packet Tracer 里跑通任务后点"已完成"计入正确。</div>
+    </div>`;
   }
   return html;
 }
+
+function labMark(id, v) { engine.answer(id, v === 'done' ? 'done' : ''); renderQ(); }
 
 function updateStorageSize() {
   const st = storage.stats();

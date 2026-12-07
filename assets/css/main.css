@@ -171,6 +171,20 @@ a { color: var(--blue); text-decoration: none; }
 
 .q-text { font-size: 18px; line-height: 1.8; margin-bottom: 18px; }
 
+/* 图示题（exhibit）图片 */
+.q-image { margin: 4px 0 18px; }
+.q-image img {
+  display: block; max-width: 100%; height: auto;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: #fff; padding: 4px;
+}
+.q-image svg { max-width: 100%; height: auto; background: #fff; }
+
+/* 解析里的 markdown 表格 */
+.q-expl-table { border-collapse: collapse; width: 100%; margin: 8px 0; font-size: 13px; }
+.q-expl-table th, .q-expl-table td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; }
+.q-expl-table th { background: var(--bg-hover); font-weight: 600; }
+
 .option {
   display: block; padding: 13px 16px; margin-bottom: 7px;
   border: 1px solid var(--border); border-radius: var(--radius-sm);
@@ -337,3 +351,14 @@ a { color: var(--blue); text-decoration: none; }
 .text-muted { color: var(--text-muted); }
 .flex-between { display: flex; justify-content: space-between; align-items: center; }
 code { background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+
+/* 实验题（Packet Tracer lab，自评型） */
+.lab-box { margin-top: 14px; }
+.lab-dl { display: inline-block; margin-bottom: 12px; padding: 8px 16px; border-radius: var(--radius-sm);
+  background: var(--bg-input); border: 1px solid var(--border); color: var(--text-primary);
+  text-decoration: none; font-size: 14px; }
+.lab-dl:hover { border-color: var(--blue); color: var(--blue); }
+.lab-tasks { margin: 0 0 14px 20px; padding: 0; }
+.lab-tasks li { margin: 6px 0; font-size: 15px; line-height: 1.7; color: var(--text-secondary); }
+.lab-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.lab-note { margin-top: 10px; font-size: 12px; color: var(--text-muted); }

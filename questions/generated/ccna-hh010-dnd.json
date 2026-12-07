@@ -1,0 +1,431 @@
+{
+ "_meta": {
+  "target": "CCNA",
+  "type": "dnd-export",
+  "totalQuestions": 84,
+  "source": "鸿鹄论坛 (bbs.hh010.com) CCNA 200-301 题库 V1.1 PDF（2025.04.01）",
+  "note": "拖拽题（drag-and-drop）原文与截图位置，引擎暂不支持 dnd 题型，未进选择题池。"
+ },
+ "questions": [
+  {
+   "n": 156,
+   "text": "Drap and drop AAA functions from the left onto the correct AAA services on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 157,
+   "text": "Drag and drop to the characteristics of networking from the left onto the correct networking types on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 158,
+   "text": "Drog and drop the Cisco Wireless LAN Controller security setting from the left onto the correct security mechanism categories on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 159,
+   "text": "Drap and drop the functions from the left onto the correct network components on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 160,
+   "text": "A network engineer is configuring an OSPFv2 neighbor adjacency.Drag and drop the parameters from the left onto their required categories on the right.No all parameters are used. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 161,
+   "text": "Drag and drop the attack-mitigation techniques from the left onto the Types of attack that they mitigate on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 162,
+   "text": "Drag and drop the WLAN components from the left onto the correct description on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 163,
+   "text": "Refer to the exhibit.Drag and drop the networking parameters from the left onto the correct values on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 164,
+   "text": "Drag and drop the descriptions from the left onto the correct configuration-management technologies on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 165,
+   "text": "Drag and drop the descriptions of file-tranfer protocols from the left on to the correct protocols on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 166,
+   "text": "Drag and drop the threat-mitigation techniques from the left onto the types of threat or attack they mitigate on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 167,
+   "text": "Drag and drop the network protocols from the left onto the correct transport services on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 168,
+   "text": "drag and drag the IPV4 network subnets from the left onto the correct usable host ranges on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 206,
+   "text": "Match the functions to the corresponding layers. (Not all options are used.) Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 207,
+   "text": "Drag the descriptions of device management from the left onto the types of device management on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 208,
+   "text": "Drag the descriptions of IP protocol transmissions from the left onto the IP traffic types on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 209,
+   "text": "Drag and drop to the characteristics of networking from the left onto the correct networking types on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 210,
+   "text": "An engineer is tasked with verifying network configuration parameters on a client workstation to report back to the team lead. Drag and drop the node identifiers from the left onto the network parameters on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 218,
+   "text": "Drag the characteristics of network architectures from the left onto the type of architecture on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 219,
+   "text": "Drag and drop the SNMP components from the left onto the descriptions on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 220,
+   "text": "An engineer is tasked to configure a switch with port security to ensure devices that forward unicasts,multicasts,and broadcasts are unable to flood the port.The port must be configured to permit only two random MAC addresses at a time.Drag and drop the required configuration commands from the left onto the sequence on the right.(not all commands are used) Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 245,
+   "text": "Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 246,
+   "text": "An engineer is configuring the router to provide static NAT for the webserver Drag and drop the configuration commands from the left onto the letters that correspond to its position in the configuration on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 247,
+   "text": "Drag and drop the QoS congestion management terms from the left onto the description on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 248,
+   "text": "Drag and drop the SNMP manager and agent identifier commands from the left onto the functions on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 305,
+   "text": "Drag and drop the TCP/IP protocols from the left onto the transmission protocols on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 306,
+   "text": "Drag and drop the application protocols from the left onto the transport protocols that is uses on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 307,
+   "text": "Drag and drop the 802.11 wireless standards from the left onto the matching statements on the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 331,
+   "text": "Drag and drop the functions of DHCP from the left onto any of the positions on the right (Not all functions are used) Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 332,
+   "text": "Drag and drop the IPv6 address type characteristics from the left to the right Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 333,
+   "text": "An engineer is configuring an encrypted password for the enable command on a router where the local user database has already been configured. Drag and drop the configuration commands from the left into the correct sequence on the right (Not all commands are used) Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 334,
+   "text": "Drag and drop the statement about networking from the left into the Corresponding networking types on the right. Not all statements are used. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 335,
+   "text": "Drag and drop the DNS lookup components from the left onto the functions on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 336,
+   "text": "Drag and drop the AAA terms from the left onto the description on the right. Select and Place:",
+   "section": "drag-and-drop"
+  },
+  {
+   "n": 411,
+   "text": "Drag and drop the statements about networking from the left onto the corresponding networking types on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 412,
+   "text": "Drag and drop the Rapid PVST+ forwarding slate actions from the loft to the right. Not all actions are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 413,
+   "text": "Drag and drop the TCP or UDP details from the left onto their corresponding protocols on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 414,
+   "text": "Drag and drop the facts about wireless architectures from the left onto the types of access point on the right. Not all options are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 441,
+   "text": "Drag and drop the lightweight access point operation modes from the left onto the descriptions on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 532,
+   "text": "Drag and drop the IPv6 address from the left onto the corresponding address types on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 533,
+   "text": "Drag and drop the HTTP methods used with REST-based APIs from the left onto the descriptions on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 534,
+   "text": "Drag and drop the statement about networking from the left into the Corresponding networking types on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 535,
+   "text": "Drap and drop the IPv6 address details from the left onto the corresponding types on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 536,
+   "text": "Drag and drop each characteristic of device management technologies from the left onto the deployment type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 537,
+   "text": "Drag and drop the functions of AAA supporting protocols from the left onto the protocols on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 538,
+   "text": "Drag and drop the statements about wireless architectures from the left onto the architectures on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 539,
+   "text": "Drag and drop the IPv6 address descriptions from the left onto the IPv6 address types on the right. Not all options are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 540,
+   "text": "Drag and drop the descriptions of AAA services from the left onto the corresponding services on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 541,
+   "text": "Drag and drop the descriptions from the left onto the configuration-management technologies on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 551,
+   "text": "Refer to the exhibit. The IP address configurations must be completed on the DC-1 and HQ-1 routers based on these requirements: DC-1 Gi1/0 must be the last usable address on a /30 DC-1 Gi1/1 must be the first usable address on a /29 DC-1 Gi1/2 must be the last usable address on a /28 HQ-1 Gi1/3 must be the last usable address on a /29 Drag and drop the commands from the left onto the destination interfaces on the right. Not all commands are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 552,
+   "text": "Drag and drop the traffic types from the left onto the QoS delivery mechanisms on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 553,
+   "text": "Drag and drop the functions of SNMP fault-management from the left onto the definitions on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 554,
+   "text": "Drag and drop the IPv6 DNS record types from the left onto the description on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 555,
+   "text": "Drag and drop the HTTP verbs from the left onto the API operations on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 556,
+   "text": "Drag and drop the IPv6 address type characteristics from the left to the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 557,
+   "text": "Drag and drop the TCP or UDP details from the left onto their corresponding protocols on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 558,
+   "text": "Drag and drop the IPv6 addresses from the left onto the corresponding address types on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 559,
+   "text": "Drag and drop the Cisco IOS attack mitigation features from the left onto the types of network attack they mitigate on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 560,
+   "text": "Drag and drop the QOS terms from the left onto the description on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 561,
+   "text": "Drag and drop the AAA features from the left onto the corresponding AAA security services on the right.Not all options are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 562,
+   "text": "Drag and drop the elements of a security program from the left onto the corresponding desccriptions on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 563,
+   "text": "Refer to the exhibit. Drag and drop the prefix lengths from the left onto the corresponding prefixes on the right.Not all prefixes are used Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 564,
+   "text": "Drag and drop the IPv6 address types from the left onto their descriptions on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 565,
+   "text": "Drag and drop the device behaviors from the left onto the matching HSRP state on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 566,
+   "text": "Drag and drop the statement about device management from the left onto the corresponding types on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 567,
+   "text": "Drag and drop the characteristic from the left onto the IPv6 address type on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 568,
+   "text": "Drag and drop the RF terms from the left onto the corresponding statements on the right Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 569,
+   "text": "Drag and drop the characteristic from the left onto the IPv6 address type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 570,
+   "text": "Drag and drop the characteristic from the left onto the cable type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 571,
+   "text": "Drag and drop the IPv6 address from the left onto the type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 581,
+   "text": "Drag and drop the commands from the left onto the destination interfaces on the right. Not all commands are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 583,
+   "text": "Drag and drop the characteristic from the left onto the cable type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 621,
+   "text": "Drag and drop the DHCP snooping terms from the left onto the descriptions on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 665,
+   "text": "Drag and drop the characteristic from the left onto the cable type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 666,
+   "text": "Drag and drop the protocol advantages from the left onto the corresponding types on the right. Not all advantages are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 667,
+   "text": "Refer to the exhibit. A packet is destined for 192.168.20.108. Drag and drop the parameters of the destination route from the left onto the routing table components they represent on the right. Not all parameters are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 668,
+   "text": "Drag and drop the network topology architecture types from the left onto the corresponding function on the right. Not all architecture types are used Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 669,
+   "text": "Drag and drop the characteristic from the left onto the cable type on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 670,
+   "text": "Drag and drop the Ansible terms from the left onto the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 671,
+   "text": "Drag and drop the transport layer requirements for a new network deployment from the left onto the corresponding transport layer protocols that support them on the right. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 672,
+   "text": "Drag and drop the statements about networking from the left onto the corresponding networking types on the right. Not all statements are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 673,
+   "text": "Drag and drop the protocol characteristics from the left onto the corresponding types on the right. Not all characteristics are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 674,
+   "text": "Refer to the exhibit. Drag and drop the subnet masks from the left onto the corresponding subnets on the right. Not all subnet masks are used. Select and Place:",
+   "section": "(none)"
+  },
+  {
+   "n": 675,
+   "text": "Drag and drop Select and Place:",
+   "section": "(none)"
+  }
+ ]
+}
