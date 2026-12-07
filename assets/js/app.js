@@ -990,18 +990,59 @@ function renderOpts(q, selAns) {
     const v = (q.variants && q.variants[0]) || {};
     const labFile = q.labFile || v.labFile || '#';
     const tasks = q.labTasks || v.labTasks || [];
+    const checks = q.labChecks || v.labChecks || [];
     const done = selAns === 'done';
+    LAB_CHECKS[q.id] = checks;
+    const cfg = LAB_CFG[q.id] || '';
+    const res = LAB_RES[q.id];
     html = `<div class="lab-box">
-      <a class="lab-dl" href="${labFile}" download>⬇ 下载实验文件 .pkt</a></a>
-      <ol class="lab-tasks">${tasks.map(x => `<li>${x}</li>`).join('')}</ol>
-      <div class="lab-actions">
+      <a class="lab-dl" href="${labFile}" download>⬇ 下载实验文件 .pkt</a>
+      <ol class="lab-tasks">${tasks.map(x => `<li>${x}</li>`).join('')}</ol>`;
+    if (checks.length) {
+      html += `<div class="lab-verify">
+        <div class="lab-verify-title">配置校验（可选）：在设备上执行 <code>show running-config</code>，把输出粘进下面的框</div>
+        <textarea id="lab-cfg" class="lab-cfg" spellcheck="false" placeholder="Paste the output of show running-config here...">${escLab(cfg)}</textarea>
+        <div class="lab-actions"><button class="btn btn-sm" onclick="labVerify('${q.id}')">⚙ 校验我的配置</button></div>
+        ${res ? `<ul class="lab-checks">${res.map(r => `<li class="${r.ok ? 'ok' : 'bad'}">${r.ok ? '✅' : '❌'} ${escLab(r.label)}</li>`).join('')}</ul>` : ''}
+      </div>`;
+    }
+    html += `<div class="lab-actions">
         <button class="btn btn-sm ${done?'btn-primary':''}" onclick="labMark('${q.id}','done')">✓ 我已完成实验</button>
         <button class="btn btn-sm ${!done&&selAns!==null?'btn-primary':''}" onclick="labMark('${q.id}','')">✕ 还没做完</button>
       </div>
-      <div class="lab-note">实验题为自评型：在 Packet Tracer 里跑通任务后点"已完成"计入正确。</div>
+      <div class="lab-note">${checks.length
+        ? '粘贴配置后点“校验我的配置”，关键命令齐全才会自动判对；也可以直接点“我已完成”自评。'
+        : '实验题为自评型：在 Packet Tracer 里跑通任务后点“已完成”计入正确。'}</div>
     </div>`;
   }
   return html;
+}
+
+const LAB_CFG = {};
+const LAB_RES = {};
+const LAB_CHECKS = {};
+
+function escLab(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function labVerify(id) {
+  const ta = document.getElementById('lab-cfg');
+  const cfg = ta ? ta.value : '';
+  LAB_CFG[id] = cfg;
+  const checks = LAB_CHECKS[id] || [];
+  const text = cfg.toLowerCase();
+  const res = checks.map(c => {
+    let ok = false;
+    try { ok = new RegExp(c.pattern, 'i').test(text); } catch (e) { ok = false; }
+    return { label: c.label, ok };
+  });
+  LAB_RES[id] = res;
+  const allOk = res.length > 0 && res.every(r => r.ok);
+  engine.answer(id, allOk ? 'done' : '');
+  renderQ();
 }
 
 function labMark(id, v) { engine.answer(id, v === 'done' ? 'done' : ''); renderQ(); }

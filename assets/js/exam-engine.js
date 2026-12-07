@@ -275,7 +275,7 @@ class ExamEngine {
               result.push({ ...q, text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
                 textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
                 leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario, testletQuestions: v.testletQuestions,
-                labFile: v.labFile, labTasks: v.labTasks,
+                labFile: v.labFile, labTasks: v.labTasks, labChecks: v.labChecks,
                 variants: undefined });
             } else {
               result.push({ ...q, variants: undefined });
@@ -312,7 +312,7 @@ class ExamEngine {
               result.push({ ...q, text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
                 textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
                 leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario, testletQuestions: v.testletQuestions,
-                labFile: v.labFile, labTasks: v.labTasks,
+                labFile: v.labFile, labTasks: v.labTasks, labChecks: v.labChecks,
                 variants: undefined });
               domainPicked++;
             }
@@ -331,7 +331,7 @@ class ExamEngine {
               result.push({ ...q, text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
                 textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
                 leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario, testletQuestions: v.testletQuestions,
-                labFile: v.labFile, labTasks: v.labTasks,
+                labFile: v.labFile, labTasks: v.labTasks, labChecks: v.labChecks,
                 variants: undefined });
               domainPicked++;
             }
