@@ -12,7 +12,7 @@
 不依赖任何静态试卷。维护一个大题库池，每道题标注知识域和题型。考试时按**官方考试权重**从池中动态抽题——每次模考题都不同，但配比始终对标真实考试。
 
 - CCNA 池：**759 题**（单选/多选/拖拽排序/拖拽匹配/填空/场景题）
-- CCNA 全题库（并集）：**4107 题**，七种题型齐全，见第 6 节
+- CCNA 全题库（并集）：**4204 题**，七种题型齐全，见第 6 节
 - CCNP 池：310 题
 - HCIA 池：472 题
 - HCIP 池：521 题
@@ -44,7 +44,7 @@
 
 Cisco（CCNA 200-301 / CCNP ENCOR 350-401）和 Huawei（HCIA-Datacom / HCIP-Datacom）使用同一套抽题引擎，支持按厂商筛选。
 
-### 6. CCNA 200-301 全题库（并集 4107 题，七种题型）
+### 6. CCNA 200-301 全题库（并集 4204 题，七种题型）
 
 把多个来源按题干归一化去重后并成一套池子 `ccna-full-pool`，**覆盖真题考试会出现的全部题型**：
 
@@ -54,9 +54,10 @@ Cisco（CCNA 200-301 / CCNP ENCOR 350-401）和 Huawei（HCIA-Datacom / HCIP-Dat
 | Examtopics 公开题集 | 1205 | 单选 1039 + 多选 166，413 题带原图 |
 | 鸿鹄论坛 200-301 题库 V1.1（2025.04.01） | 583 | 与公开题集重复 224 题，答案冲突 121 处按鸿鹄版采信；补 67 张 PDF 原图 |
 | 课程闪卡（Udemy 2025-3，70 个 Anki 卡组） | 1729 | 转成**填空题**，答案取卡片义项 |
+| Examtopics 拖拽题（`drag_drop_data` 结构化） | 97 | **配对题**，sources/targets 直接转 leftItems/rightItems，含原图 |
 | Packet Tracer 实验（48 个 .pkt） | 48 | **实验题**，打开 .pkt 完成配置后自评 |
 
-题型分布：单选 1891、多选 320、填空 1744、拖拽排序 54、配对 32、场景 18、实验 48。
+题型分布：单选 1891、多选 320、填空 1744、拖拽排序 54、配对 129、场景 18、实验 48。
 
 | 入口 | 题量 | 题型配比 |
 |------|------|----------|
@@ -65,7 +66,7 @@ Cisco（CCNA 200-301 / CCNP ENCOR 350-401）和 Huawei（HCIA-Datacom / HCIP-Dat
 
 配图 492 题，存 `questions/images/`（`ccna-hh010/` PDF 抽图、`ccna-dump/` 公开题集图），浏览器懒加载。实验文件在 `assets/labs/ccna/`，题面直接给下载链接，任务清单与讲解字幕摘要随题显示。
 
-**关于鸿鹄原版 PDF 的拖拽题**：`Answer Area` 里的槽位是空的，`Correct Answer:` 为空，即原文档不含答案，故这 84 道未直接入库（缺答案的题进了错题本也无法判分）。
+**关于鸿鹄原版 PDF 的拖拽题**：`Answer Area` 里的槽位是空的，`Correct Answer:` 为空，即原文档不含答案；这批题改由公开题集的 `drag_drop_data`（sources/targets 结构）补齐，同一道题在题集里有完整的 target→expected 映射，转换后即为可判分的选择配对题（`ccna-dnd-match.json`，97 题去重后入库）。
 
 导入脚本：`tools/import-examtopics-dump.py`、`tools/import-anki-flashcards.py`、`tools/import-packet-tracer-labs.py`；自检：`scripts/verify-pool-pick.js`、`scripts/test-lab.js`。
 
