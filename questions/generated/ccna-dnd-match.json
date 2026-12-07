@@ -3,8 +3,9 @@
   "version": 1,
   "syllabusVersion": "CCNA-200301-dnd-v1",
   "source": "Examtopics 200-301 公开题集（Drag and Drop 条目，含结构化 target/expected）",
-  "count": 153,
-  "note": "配对题由 drag_drop_data 转换：一对一形态用 expected→label，归桶形态用 label→去重桶"
+  "count": 163,
+  "note": "配对题由 drag_drop_data 转换：一对一形态用 expected→label，归桶形态用 label→去重桶",
+  "manualCount": 10
  },
  "meta": {
   "id": "ccna-dnd-match",
@@ -5230,6 +5231,339 @@
      "answer": "0,1,2,3",
      "explanation": "• **拖拽配对结果速览**： | IPv6 地址类型 | 标准前缀范围 | 题目匹配项 | | :--- | :--- | :--- | | **Global Unicast** (全局单播) | `2000::/3` | `3ffe:e54d:620:a87a::f00d` | | **Link-Local Unicast** (链路本地单播) | `FE80::/10` | `fe80::a00:27ff:feeb:89aa` | | **Multicast** (组播) | `FF00::/8` | `ff05::1:3` | | **Unique Local** (唯一本地) | `FC00::/7` (`FD00::/8`) | `fd6d:c83b:5cef:b6b2::1` | • **逐项核心考点与原理深度解析**： 1. **Global Unicast**：`3ffe:e54d:620:a87a::f00d` 位于 `2000::/3`（首字节高三位 `001`，涵盖 `2000::` ~ `3fff::`）全局单播地址格式空间内。 2. **Link-Local Unicast**：`fe80::a00:27ff:feeb:89aa` 属于 `FE80::/10` 链路本地单播地址。 3. **Multicast**：`ff05::1:3` 属于 `FF00::/8` 组播地址。 4. **Unique Local**：`fd6d:c83b:5cef:b6b2::1` 属于 `FD00::/8`（`FC00::/7`）唯一本地私网单播地址。 > **补充说明**：`3ffe::/16` 是早期 IPv6 实验网（6bone）使用的全局单播前缀（后已由 RFC 3701 退役回收），因其二进制以 `001` 开头，属于 `2000::/3` 全局单播地址空间，CCNA 考试常用来检验考生是否掌握 `2000::/3`（即首字符为 `2` 或 `3`）的全局单播范围规则。",
      "image": "questions/images/ccna-dnd/4bc8e0063b64761d.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-206",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Match the functions to the corresponding layers. (Not all options are used.)",
+     "leftItems": [
+      "provides high-speed backbone connectivity",
+      "provides network access to the user",
+      "implements network access policy",
+      "represents the network edge",
+      "establishes Layer 3 routing boundaries",
+      "functions as an aggregator for all the campus blocks"
+     ],
+     "rightItems": [
+      "access layer",
+      "distribution layer",
+      "core layer"
+     ],
+     "answer": "2,0,1,0,1,2",
+     "explanation": "配对答案（人工推导，原文档未给答案）：provides high-speed backbone connectivity → core layer；provides network access to the user → access layer；implements network access policy → distribution layer；represents the network edge → access layer；establishes Layer 3 routing boundaries → distribution layer；functions as an aggregator for all the campus blocks → core layer"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-245",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Security Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the DHCP snooping terms from the left onto the descriptions on the right.",
+     "leftItems": [
+      "list of hosts on the network that are known to the administrative domain",
+      "network component that assigns IP addresses to hosts on the network",
+      "internal device under the control of the network administrator",
+      "unknown DHCP server within an administrative domain",
+      "default state of all interfaces"
+     ],
+     "rightItems": [
+      "snooping binding database",
+      "DHCP server",
+      "trusted",
+      "spurious DHCP server",
+      "untrusted"
+     ],
+     "answer": "0,1,2,3,4",
+     "explanation": "配对答案（原文档即给出答案）：list of hosts on the network that are known to the administrative domain → snooping binding database；network component that assigns IP addresses to hosts on the network → DHCP server；internal device under the control of the network administrator → trusted；unknown DHCP server within an administrative domain → spurious DHCP server；default state of all interfaces → untrusted"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-307",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Access",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the 802.11 wireless standards from the left onto the matching statements on the right.",
+     "leftItems": [
+      "Operates in the 2.4 GHz and 5 GHz bands",
+      "Operates in the 2.4 GHz band only and supports a maximum data rate of 54 Mbps",
+      "Operates in the 5 GHz band only and supports a maximum data rate that can exceed 100 Mbps",
+      "supports a maximum data rate of 11 Mbps",
+      "Operates in the 5 GHz band only and supports a maximum data rate of 54 Mbps"
+     ],
+     "rightItems": [
+      "802.11n",
+      "802.11g",
+      "802.11ac",
+      "802.11b",
+      "802.11a"
+     ],
+     "answer": "0,1,2,3,4",
+     "explanation": "配对答案（原文档即给出答案）：Operates in the 2.4 GHz and 5 GHz bands → 802.11n；Operates in the 2.4 GHz band only and supports a maximum data rate of 54 Mbps → 802.11g；Operates in the 5 GHz band only and supports a maximum data rate that can exceed 100 Mbps → 802.11ac；supports a maximum data rate of 11 Mbps → 802.11b；Operates in the 5 GHz band only and supports a maximum data rate of 54 Mbps → 802.11a"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-441",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Access",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the lightweight access point operation modes from the left onto the descriptions on the right.",
+     "leftItems": [
+      "allows the access point to communicate with the WLC over a WAN link",
+      "allows for packet captures of wireless traffic",
+      "preferred for connecting access points in a mesh environment",
+      "receive only mode which acts as a dedicated sensor for RFID and IDS",
+      "transmits normally on one channel and monitors other channels for noise and interference"
+     ],
+     "rightItems": [
+      "bridge mode",
+      "local mode",
+      "monitor mode",
+      "FlexConnect mode",
+      "sniffer mode"
+     ],
+     "answer": "3,4,0,2,1",
+     "explanation": "配对答案（人工推导，原文档未给答案）：allows the access point to communicate with the WLC over a WAN link → FlexConnect mode；allows for packet captures of wireless traffic → sniffer mode；preferred for connecting access points in a mesh environment → bridge mode；receive only mode which acts as a dedicated sensor for RFID and IDS → monitor mode；transmits normally on one channel and monitors other channels for noise and interference → local mode"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-581",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Access",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the commands from the left onto the destination interfaces on the right. Not all commands are used.",
+     "leftItems": [
+      "uses templates to implement QoS configuration",
+      "ability to boost a wi-fi signal",
+      "supplies user connection data within a device group",
+      "configurable as a workgroup bridge"
+     ],
+     "rightItems": [
+      "Access Point",
+      "Wireless LAN Controller"
+     ],
+     "answer": "1,0,1,0",
+     "explanation": "配对答案（原文档即给出答案）：uses templates to implement QoS configuration → Wireless LAN Controller；ability to boost a wi-fi signal → Access Point；supplies user connection data within a device group → Wireless LAN Controller；configurable as a workgroup bridge → Access Point"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-666",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the protocol advantages from the left onto the corresponding types on the right. Not all advantages are used.",
+     "leftItems": [
+      "optimizes transmission rates to receiver",
+      "controls connections between sender and receiver",
+      "capable of sending multicast transmissions",
+      "guarantees packet delivery",
+      "transmits live and real-time data",
+      "reduces end-to-end delays using smaller packets"
+     ],
+     "rightItems": [
+      "TCP",
+      "UDP"
+     ],
+     "answer": "0,0,1,0,1,1",
+     "explanation": "配对答案（人工推导，原文档未给答案）：optimizes transmission rates to receiver → TCP；controls connections between sender and receiver → TCP；capable of sending multicast transmissions → UDP；guarantees packet delivery → TCP；transmits live and real-time data → UDP；reduces end-to-end delays using smaller packets → UDP"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-667",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "IP Connectivity",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Refer to the exhibit. A packet is destined for 192.168.20.108. Drag and drop the parameters of the destination route from the left onto the correct values on the right.",
+     "leftItems": [
+      "192.168.20.104/29",
+      "10.0.0.5",
+      "Gig0/1",
+      "110/40"
+     ],
+     "rightItems": [
+      "destination network",
+      "next-hop IP address",
+      "exit interface",
+      "administrative distance / metric"
+     ],
+     "answer": "0,1,2,3",
+     "explanation": "配对答案（人工推导，原文档未给答案）：192.168.20.104/29 → destination network；10.0.0.5 → next-hop IP address；Gig0/1 → exit interface；110/40 → administrative distance / metric"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-668",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the network topology architecture types from the left onto the corresponding function on the right. Not all options are used.",
+     "leftItems": [
+      "end user connectivity",
+      "top-of-rack",
+      "provide routing, filtering, and WAN access",
+      "switch packets as fast as possible"
+     ],
+     "rightItems": [
+      "spine-leaf",
+      "access",
+      "distribution",
+      "core"
+     ],
+     "answer": "1,0,2,3",
+     "explanation": "配对答案（人工推导，原文档未给答案）：end user connectivity → access；top-of-rack → spine-leaf；provide routing, filtering, and WAN access → distribution；switch packets as fast as possible → core"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-671",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the transport layer requirements for a new network deployment from the left onto the corresponding transport protocol on the right.",
+     "leftItems": [
+      "able to send data without requiring an established connection beforehand",
+      "supports broadcast and multicast traffic",
+      "client confirms data delivery from the server",
+      "checks for errors and guarantees reception",
+      "packets sent independently and received in no fixed order",
+      "delays data transmission if congestion is detected"
+     ],
+     "rightItems": [
+      "TCP",
+      "UDP"
+     ],
+     "answer": "1,1,0,0,1,0",
+     "explanation": "配对答案（原文档即给出答案）：able to send data without requiring an established connection beforehand → UDP；supports broadcast and multicast traffic → UDP；client confirms data delivery from the server → TCP；checks for errors and guarantees reception → TCP；packets sent independently and received in no fixed order → UDP；delays data transmission if congestion is detected → TCP"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-675",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the characteristics from the left onto the correct transport protocol on the right. Not all characteristics are used.",
+     "leftItems": [
+      "acknowledgement mechanism",
+      "low overhead",
+      "connectionless",
+      "guaranteed transmission"
+     ],
+     "rightItems": [
+      "TCP",
+      "UDP"
+     ],
+     "answer": "0,1,1,0",
+     "explanation": "配对答案（原文档即给出答案）：acknowledgement mechanism → TCP；low overhead → UDP；connectionless → UDP；guaranteed transmission → TCP"
     }
    ]
   }

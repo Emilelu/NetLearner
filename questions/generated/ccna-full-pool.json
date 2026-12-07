@@ -4,9 +4,9 @@
   "vendor": "cisco",
   "type": "pool",
   "syllabusVersion": "CCNA-200301-union-v1.3",
-  "totalQuestions": 4204,
+  "totalQuestions": 4213,
   "lastUpdated": "2026-12-07",
-  "source": "并集：项目自带 ccna-pool(759) + 鸿鹄论坛 200-301 题库 V1.1 2025.04.01(583) + Examtopics 200-301 公开题集(1205) + 课程闪卡填空(1729) + Packet Tracer 实验(48) + 拖拽配对题(153)",
+  "source": "并集：项目自带 ccna-pool(759) + 鸿鹄论坛 200-301 题库 V1.1 2025.04.01(583) + Examtopics 200-301 公开题集(1205) + 课程闪卡填空(1729) + Packet Tracer 实验(48) + 拖拽配对题(163)",
   "note": "按题干归一化去重后合并；重复题保留鸿鹄版答案，缺解析/配图时从其它来源回填。题型覆盖 single/multiple/drag/match/fill/testlet/lab；实验题为自评型（打开 assets/labs/ccna/*.pkt 完成配置后自评）。图片来源：questions/images/ccna-hh010/（PDF 抽图）、questions/images/ccna-dump/、questions/images/ccna-dnd/（拖拽题原图）。"
  },
  "questions": [
@@ -109844,6 +109844,304 @@
      "answer": "0,1,2,3,4",
      "explanation": "• **拖拽配对结果速览**： | DNS 记录描述 (Target) | 正确匹配记录类型 (Source) | | :--- | :--- | | **aliases one name to another** | `CNAME` | | **associates the domain serial number with its owner** | `SOA` | | **correlates a domain with its authoritative name servers** | `NS` | | **correlates a host name with an IP address** | `AAAA` | | **supports reverse name lookups** | `PTR` | • **逐项核心考点与原理深度解析**： 1. **`CNAME`（规范名称记录）**：将一个域名别名指向另一个规范域名（`aliases one name to another`）。 2. **`SOA`（起始授权机构记录）**：定义区域（Zone）的全局权威属性，包含主名称服务器、管理员邮箱以及用于区域传送同步的序列号（`associates the domain serial number with its owner`）。 3. **`NS`（名称服务器记录）**：指定负责解析该域名的权威 DNS 服务器（`correlates a domain with its authoritative name servers`）。 4. **`AAAA`（IPv6 主机地址记录）**：题干明确指出是 IPv6 DNS 记录类型，`AAAA` 记录负责将主机名映射为 128 位 IPv6 地址（`correlates a host name with an IP address`；IPv4 则使用 `A` 记录）。 5. **`PTR`（指针记录）**：用于反向 DNS 查找，将 IP 地址反向解析为主机域名（`supports reverse name lookups`）。",
      "image": "questions/images/ccna-dnd/fa98647a1f06caab.jpg"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-206",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Match the functions to the corresponding layers. (Not all options are used.)",
+     "leftItems": [
+      "provides high-speed backbone connectivity",
+      "provides network access to the user",
+      "implements network access policy",
+      "represents the network edge",
+      "establishes Layer 3 routing boundaries",
+      "functions as an aggregator for all the campus blocks"
+     ],
+     "rightItems": [
+      "access layer",
+      "distribution layer",
+      "core layer"
+     ],
+     "answer": "2,0,1,0,1,2",
+     "explanation": "配对答案（人工推导，原文档未给答案）：provides high-speed backbone connectivity → core layer；provides network access to the user → access layer；implements network access policy → distribution layer；represents the network edge → access layer；establishes Layer 3 routing boundaries → distribution layer；functions as an aggregator for all the campus blocks → core layer"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-307",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Access",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the 802.11 wireless standards from the left onto the matching statements on the right.",
+     "leftItems": [
+      "Operates in the 2.4 GHz and 5 GHz bands",
+      "Operates in the 2.4 GHz band only and supports a maximum data rate of 54 Mbps",
+      "Operates in the 5 GHz band only and supports a maximum data rate that can exceed 100 Mbps",
+      "supports a maximum data rate of 11 Mbps",
+      "Operates in the 5 GHz band only and supports a maximum data rate of 54 Mbps"
+     ],
+     "rightItems": [
+      "802.11n",
+      "802.11g",
+      "802.11ac",
+      "802.11b",
+      "802.11a"
+     ],
+     "answer": "0,1,2,3,4",
+     "explanation": "配对答案（原文档即给出答案）：Operates in the 2.4 GHz and 5 GHz bands → 802.11n；Operates in the 2.4 GHz band only and supports a maximum data rate of 54 Mbps → 802.11g；Operates in the 5 GHz band only and supports a maximum data rate that can exceed 100 Mbps → 802.11ac；supports a maximum data rate of 11 Mbps → 802.11b；Operates in the 5 GHz band only and supports a maximum data rate of 54 Mbps → 802.11a"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-441",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Access",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the lightweight access point operation modes from the left onto the descriptions on the right.",
+     "leftItems": [
+      "allows the access point to communicate with the WLC over a WAN link",
+      "allows for packet captures of wireless traffic",
+      "preferred for connecting access points in a mesh environment",
+      "receive only mode which acts as a dedicated sensor for RFID and IDS",
+      "transmits normally on one channel and monitors other channels for noise and interference"
+     ],
+     "rightItems": [
+      "bridge mode",
+      "local mode",
+      "monitor mode",
+      "FlexConnect mode",
+      "sniffer mode"
+     ],
+     "answer": "3,4,0,2,1",
+     "explanation": "配对答案（人工推导，原文档未给答案）：allows the access point to communicate with the WLC over a WAN link → FlexConnect mode；allows for packet captures of wireless traffic → sniffer mode；preferred for connecting access points in a mesh environment → bridge mode；receive only mode which acts as a dedicated sensor for RFID and IDS → monitor mode；transmits normally on one channel and monitors other channels for noise and interference → local mode"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-581",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Access",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the commands from the left onto the destination interfaces on the right. Not all commands are used.",
+     "leftItems": [
+      "uses templates to implement QoS configuration",
+      "ability to boost a wi-fi signal",
+      "supplies user connection data within a device group",
+      "configurable as a workgroup bridge"
+     ],
+     "rightItems": [
+      "Access Point",
+      "Wireless LAN Controller"
+     ],
+     "answer": "1,0,1,0",
+     "explanation": "配对答案（原文档即给出答案）：uses templates to implement QoS configuration → Wireless LAN Controller；ability to boost a wi-fi signal → Access Point；supplies user connection data within a device group → Wireless LAN Controller；configurable as a workgroup bridge → Access Point"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-666",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the protocol advantages from the left onto the corresponding types on the right. Not all advantages are used.",
+     "leftItems": [
+      "optimizes transmission rates to receiver",
+      "controls connections between sender and receiver",
+      "capable of sending multicast transmissions",
+      "guarantees packet delivery",
+      "transmits live and real-time data",
+      "reduces end-to-end delays using smaller packets"
+     ],
+     "rightItems": [
+      "TCP",
+      "UDP"
+     ],
+     "answer": "0,0,1,0,1,1",
+     "explanation": "配对答案（人工推导，原文档未给答案）：optimizes transmission rates to receiver → TCP；controls connections between sender and receiver → TCP；capable of sending multicast transmissions → UDP；guarantees packet delivery → TCP；transmits live and real-time data → UDP；reduces end-to-end delays using smaller packets → UDP"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-667",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "IP Connectivity",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Refer to the exhibit. A packet is destined for 192.168.20.108. Drag and drop the parameters of the destination route from the left onto the correct values on the right.",
+     "leftItems": [
+      "192.168.20.104/29",
+      "10.0.0.5",
+      "Gig0/1",
+      "110/40"
+     ],
+     "rightItems": [
+      "destination network",
+      "next-hop IP address",
+      "exit interface",
+      "administrative distance / metric"
+     ],
+     "answer": "0,1,2,3",
+     "explanation": "配对答案（人工推导，原文档未给答案）：192.168.20.104/29 → destination network；10.0.0.5 → next-hop IP address；Gig0/1 → exit interface；110/40 → administrative distance / metric"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-668",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the network topology architecture types from the left onto the corresponding function on the right. Not all options are used.",
+     "leftItems": [
+      "end user connectivity",
+      "top-of-rack",
+      "provide routing, filtering, and WAN access",
+      "switch packets as fast as possible"
+     ],
+     "rightItems": [
+      "spine-leaf",
+      "access",
+      "distribution",
+      "core"
+     ],
+     "answer": "1,0,2,3",
+     "explanation": "配对答案（人工推导，原文档未给答案）：end user connectivity → access；top-of-rack → spine-leaf；provide routing, filtering, and WAN access → distribution；switch packets as fast as possible → core"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-671",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the transport layer requirements for a new network deployment from the left onto the corresponding transport protocol on the right.",
+     "leftItems": [
+      "able to send data without requiring an established connection beforehand",
+      "supports broadcast and multicast traffic",
+      "client confirms data delivery from the server",
+      "checks for errors and guarantees reception",
+      "packets sent independently and received in no fixed order",
+      "delays data transmission if congestion is detected"
+     ],
+     "rightItems": [
+      "TCP",
+      "UDP"
+     ],
+     "answer": "1,1,0,0,1,0",
+     "explanation": "配对答案（原文档即给出答案）：able to send data without requiring an established connection beforehand → UDP；supports broadcast and multicast traffic → UDP；client confirms data delivery from the server → TCP；checks for errors and guarantees reception → TCP；packets sent independently and received in no fixed order → UDP；delays data transmission if congestion is detected → TCP"
+    }
+   ]
+  },
+  {
+   "id": "ccna-dnd-hh010-675",
+   "conceptId": "ccna-200-301-dnd",
+   "concept": "Drag and Drop · 配对题（鸿鹄 PDF 补充）",
+   "domain": "Network Fundamentals",
+   "difficulty": 2,
+   "source": "hh010-pdf-manual",
+   "tags": [
+    "drag-and-drop",
+    "drag",
+    "manual"
+   ],
+   "type": "match",
+   "variants": [
+    {
+     "text": "Drag and drop the characteristics from the left onto the correct transport protocol on the right. Not all characteristics are used.",
+     "leftItems": [
+      "acknowledgement mechanism",
+      "low overhead",
+      "connectionless",
+      "guaranteed transmission"
+     ],
+     "rightItems": [
+      "TCP",
+      "UDP"
+     ],
+     "answer": "0,1,1,0",
+     "explanation": "配对答案（原文档即给出答案）：acknowledgement mechanism → TCP；low overhead → UDP；connectionless → UDP；guaranteed transmission → TCP"
     }
    ]
   }
