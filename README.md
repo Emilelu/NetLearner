@@ -5,6 +5,8 @@
 
 ---
 
+> 在线版（GitHub Pages）：<https://emilelu.github.io/NetLearner/>
+
 ## 特点
 
 ### 1. 大池加权随机抽题
