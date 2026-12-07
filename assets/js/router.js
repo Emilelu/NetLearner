@@ -39,6 +39,7 @@ const router = new Router();
 router.register('/', 'page-home');
 router.register('/level-test', 'page-level-test');
 router.register('/exam', 'page-exam');
+router.register('/drill', 'page-drill');
 router.register('/result', 'page-result');
 router.register('/wrong-answers', 'page-wrong-answers');
 router.register('/planner', 'page-planner');

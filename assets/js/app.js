@@ -3,7 +3,7 @@
  *
  * 版本号用于缓存爆破
  */
-const APP_VER = 'v4.2-20261207';
+const APP_VER = 'v4.3-20261207';
 
 /* ============================================================
    Data Loading (with cache busting)
@@ -80,6 +80,7 @@ window.addEventListener('page-change', (e) => {
   if (page === 'page-level-test') resetLT();
   if (page === 'page-exam' && !params.get('file')) renderMockList();
   if (page === 'page-wrong-answers') { renderWA(); populateDomFilter(); }
+  if (page === 'page-drill') renderDrillSetup();
   if (page === 'page-settings') updateStorageSize();
   if (page === 'page-result') renderResult();
   if (page === 'page-planner') renderPlan();
@@ -373,6 +374,7 @@ function backMock() {
 }
 
 async function loadExam(id) {
+  appMode = 'exam';
   // Check if this exam uses a pool
   const meta = examMetaCache?.exams.find(e => e.id === id);
   if (meta?.poolFile) {
@@ -442,16 +444,17 @@ function renderQ() {
   updateSheet();
 }
 
-function multiEx(id, k) { engine.toggleChoice(id, k); renderQ(); }
+function multiEx(id, k) { engine.toggleChoice(id, k); rerender(); }
 function fillEx(id) {
   const v = document.getElementById('fill-input')?.value?.trim();
   if (v !== undefined) engine.answer(id, v);
-  renderQ();
+  rerender();
 }
 /* dragEx replaced by selectDrag/moveDrag/resetDrag - see below */
 
 function ansEx(id, k) {
   engine.answer(id, k);
+  if (appMode === 'drill') { drillReveal(); return; }
   const cur = engine.current();
   // 单选题/判断题答完自动跳到下一题
   if (cur.q && (cur.q.type === 'single' || cur.q.type === 'boolean') && cur.idx < cur.total - 1) {
@@ -460,41 +463,116 @@ function ansEx(id, k) {
   renderQ();
 }
 
+/** 按当前模式重绘（考试页 / 刷题页共用同一套题型渲染） */
+function rerender() {
+  const pg = document.getElementById('page-drill');
+  const onDrill = !!(pg && pg.classList.contains('active'));
+  if (appMode === 'drill' && drill && onDrill) { drillSyncAnswers(); renderDrill(); return; }
+  renderQ();
+}
+
 /* ============================================================
-   Match (拖拽匹配) — 下拉选择
+   Match (拖拽配对) — 拖拽 / 点击放置
    ============================================================ */
 
-function matchSelect(el) {
-  const qId = el.dataset.q;
-  const ri = parseInt(el.dataset.ri);
-  const li = el.value;
-  const q = engine.current().q;
-  if (!q || q.id !== qId) return;
-  
-  let matches = engine.getAns(qId) ? engine.getAns(qId).split(',') : [];
-  while (matches.length < (q.rightItems || []).length) matches.push('');
-  
-  if (li === '') {
-    // 清空该槽位
-    matches[ri] = '';
-  } else {
-    // 如果这个选项已经放在别处，先移除
-    const prevIdx = matches.indexOf(li);
-    if (prevIdx >= 0) matches[prevIdx] = '';
-    // 放到目标槽位
-    matches[ri] = li;
+let _matchPick = null;
+
+/** 从引擎答案还原 {右槽序号: 左项序号} */
+function matchPlaced(qId, n) {
+  const raw = (engine && engine.getAns(qId)) || '';
+  const parts = String(raw).split(',');
+  const placed = {};
+  for (let i = 0; i < n; i++) {
+    const v = parts[i];
+    if (v !== undefined && v !== null && v !== '') placed[i] = parseInt(v);
   }
-  
-  engine.answer(qId, matches.join(','));
-  renderQ();
+  return placed;
+}
+
+function matchCommit(qId, placed, n) {
+  const arr = [];
+  for (let i = 0; i < n; i++) arr.push(placed[i] !== undefined ? String(placed[i]) : '');
+  _matchPick = null;
+  engine.answer(qId, arr.join(','));
+  rerender();
+}
+
+function _matchPlace(ri, li) {
+  const q = engine.current().q;
+  if (!q) return;
+  const n = (q.rightItems || []).length;
+  const placed = matchPlaced(q.id, n);
+  Object.keys(placed).forEach(k => { if (placed[k] === li) delete placed[k]; });
+  placed[ri] = li;
+  matchCommit(q.id, placed, n);
+}
+
+function matchDragStart(e, li) {
+  _matchPick = li;
+  try {
+    e.dataTransfer.setData('text/plain', String(li));
+    e.dataTransfer.effectAllowed = 'move';
+  } catch {}
+  e.currentTarget.classList.add('dragging');
+}
+
+function matchDragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+}
+
+function matchDragOver(e, el) {
+  e.preventDefault();
+  try { e.dataTransfer.dropEffect = 'move'; } catch {}
+  el.classList.add('drop-hover');
+}
+
+function matchDragLeave(e, el) {
+  el.classList.remove('drop-hover');
+}
+
+function matchDrop(e, el, ri) {
+  e.preventDefault();
+  e.stopPropagation();
+  el.classList.remove('drop-hover');
+  let li = _matchPick;
+  try {
+    const d = e.dataTransfer.getData('text/plain');
+    if ((li === null || li === undefined) && d !== '') li = parseInt(d);
+  } catch {}
+  if (li === null || li === undefined || isNaN(li)) return;
+  _matchPlace(ri, li);
+}
+
+/** 点一下左边选项（触屏没有拖拽时用） */
+function matchPick(li) {
+  const q = engine.current().q;
+  if (!q) return;
+  const placed = matchPlaced(q.id, (q.rightItems || []).length);
+  if (Object.values(placed).includes(li)) return;
+  _matchPick = (_matchPick === li) ? null : li;
+  rerender();
+}
+
+/** 点一下右侧描述，把已选中的选项放进去 */
+function matchSlotClick(ri) {
+  if (_matchPick === null || _matchPick === undefined) return;
+  _matchPlace(ri, _matchPick);
+}
+
+function matchUnplace(e, ri) {
+  if (e) e.stopPropagation();
+  const q = engine.current().q;
+  if (!q) return;
+  const n = (q.rightItems || []).length;
+  const placed = matchPlaced(q.id, n);
+  delete placed[ri];
+  matchCommit(q.id, placed, n);
 }
 
 function resetMatch(qId) {
   const q = engine.current().q;
   if (!q || q.id !== qId) return;
-  const empty = (q.rightItems || []).map(() => '');
-  engine.answer(qId, empty.join(','));
-  renderQ();
+  matchCommit(qId, {}, (q.rightItems || []).length);
 }
 
 /* ============================================================
@@ -507,7 +585,7 @@ function getTestletAns(qId) {
 
 function saveTestletAns(qId, ansArr) {
   engine.answer(qId, JSON.stringify(ansArr));
-  renderQ();
+  rerender();
 }
 
 function ansTestlet(qId, qi, k) {
@@ -533,7 +611,7 @@ let _dragSelectedPos = null;
 
 function selectDrag(pos) {
   _dragSelectedPos = _dragSelectedPos === pos ? null : pos;
-  renderQ();
+  rerender();
 }
 
 function moveDrag(qId, dir) {
@@ -550,7 +628,7 @@ function moveDrag(qId, dir) {
   [order[_dragSelectedPos], order[newPos]] = [order[newPos], order[_dragSelectedPos]];
   engine.answer(qId, order.join(','));
   _dragSelectedPos = newPos;
-  renderQ();
+  rerender();
 }
 
 function resetDrag(qId) {
@@ -559,7 +637,7 @@ function resetDrag(qId) {
   const order = opts.map((_, i) => i);
   engine.answer(qId, order.join(','));
   _dragSelectedPos = null;
-  renderQ();
+  rerender();
 }
 
 function dragStart(e, pos) {
@@ -582,11 +660,11 @@ function dragDrop(e, targetPos) {
   order.splice(targetPos, 0, item);
   engine.answer(q.id, order.join(','));
   _dragSelectedPos = targetPos;
-  renderQ();
+  rerender();
 }
 
-function examGo(dir) { engine.go(dir); renderQ(); }
-function examMark() { const q = engine.current().q; if(q) { engine.toggleMark(q.id); renderQ(); } }
+function examGo(dir) { engine.go(dir); rerender(); }
+function examMark() { const q = engine.current().q; if(q) { engine.toggleMark(q.id); rerender(); } }
 
 function startTimer() {
   setInterval(() => {
@@ -639,6 +717,319 @@ function handleSub() {
   was.batchAdd(r.wrongQuestions);
   sessionStorage.setItem('lr', JSON.stringify(r));
   router.go('/result');
+}
+
+
+/* ============================================================
+   Drill (刷题模式) — 全题库不限时，答完即看解析
+   ============================================================ */
+
+const DRILL_KEY = 'drill';
+const DRILL_POOL = 'ccna-full-pool';
+const DRILL_DOMAINS = ['Network Fundamentals','Network Access','IP Connectivity','IP Services','Security Fundamentals','Automation'];
+const DRILL_TYPES = [['single','单选题'],['multiple','多选题'],['fill','填空题'],['drag','拖拽排序'],['match','配对题'],['testlet','场景题'],['lab','实验题']];
+
+let appMode = 'exam';
+let drill = null;
+let drillPoolCache = null;
+let drillRevealed = false;
+
+/** 把带 variants 的池题目摊平成一道可渲染的题（和 pickFromPool 同规则） */
+function drillFlatten(q) {
+  if (!q.variants || !q.variants.length) return Object.assign({}, q, { variants: undefined });
+  const v = q.variants[Math.floor(Math.random() * q.variants.length)];
+  return Object.assign({}, q, {
+    text: v.text, options: v.options, answer: v.answer, explanation: v.explanation,
+    textEn: v.textEn, optionsEn: v.optionsEn, textCn: v.textCn, optionsCn: v.optionsCn,
+    leftItems: v.leftItems, rightItems: v.rightItems, scenario: v.scenario,
+    testletQuestions: v.testletQuestions, labFile: v.labFile, labTasks: v.labTasks, labChecks: v.labChecks,
+    variants: undefined
+  });
+}
+
+async function drillLoadPool() {
+  if (drillPoolCache) return drillPoolCache;
+  const d = await loadQs(DRILL_POOL);
+  drillPoolCache = d ? (d.questions || []) : [];
+  return drillPoolCache;
+}
+
+function drillState() { return storage.get(DRILL_KEY) || null; }
+
+function drillSave() {
+  if (!drill) return;
+  drill.updated = Date.now();
+  storage.set(DRILL_KEY, drill);
+}
+
+function drillSyncAnswers() {
+  if (!drill || !engine) return;
+  const s = engine.current();
+  if (!s.q) return;
+  const a = engine.getAns(s.q.id);
+  if (a !== null && a !== undefined && a !== '') drill.answers[s.q.id] = a;
+  drill.idx = s.idx;
+  drillSave();
+}
+
+async function renderDrillSetup() {
+  appMode = 'exam';
+  const box = document.getElementById('drill-setup');
+  const run = document.getElementById('drill-run');
+  if (!box) return;
+  if (run) run.style.display = 'none';
+  box.style.display = 'block';
+
+  const pool = await drillLoadPool();
+  const st = drillState();
+  const byType = {}, byDom = {};
+  pool.forEach(q => {
+    const t = q.type || 'single';
+    byType[t] = (byType[t] || 0) + 1;
+    byDom[q.domain] = (byDom[q.domain] || 0) + 1;
+  });
+  const doneCount = st && st.results ? Object.keys(st.results).length : 0;
+
+  box.innerHTML = `<div class="card">
+    <div class="drill-row"><span class="drill-lbl">题库</span>
+      <span class="drill-val">CCNA (200-301) 全题库 · <strong>${pool.length}</strong> 题</span></div>
+    <div class="drill-row"><span class="drill-lbl">知识域</span>
+      <div class="chips" id="drill-dom">${DRILL_DOMAINS.map(d =>
+        `<label class="chip"><input type="checkbox" value="${d}" checked>${d}<em>${byDom[d] || 0}</em></label>`).join('')}</div></div>
+    <div class="drill-row"><span class="drill-lbl">题型</span>
+      <div class="chips" id="drill-type">${DRILL_TYPES.map(([t, label]) =>
+        `<label class="chip"><input type="checkbox" value="${t}" checked>${label}<em>${byType[t] || 0}</em></label>`).join('')}</div></div>
+    <div class="drill-row"><span class="drill-lbl">顺序</span>
+      <div class="chips">
+        <select id="drill-order" class="match-select" style="width:auto">
+          <option value="seq">按题库顺序</option>
+          <option value="rand" selected>随机打乱</option>
+        </select>
+        <label class="chip"><input type="checkbox" id="drill-skip">跳过已做过的题</label>
+      </div></div>
+    <div class="drill-actions">
+      <button class="btn btn-primary" onclick="drillStart()">▶ 开始刷题</button>
+      ${doneCount ? `<button class="btn" onclick="drillResume()">⏯ 继续上次（第 ${(st.idx || 0) + 1}/${st.ids.length} 题 · 已答 ${doneCount}）</button>
+      <button class="btn btn-sm btn-danger" onclick="drillReset()">清空进度</button>` : ''}
+    </div>
+    <p class="drill-note">刷题模式：不限时，答完立刻看对错与解析；错题自动进错题本；退出后进度保存在本机。</p>
+  </div>`;
+}
+
+async function drillStart() {
+  const pool = await drillLoadPool();
+  const doms = [...document.querySelectorAll('#drill-dom input:checked')].map(x => x.value);
+  const types = [...document.querySelectorAll('#drill-type input:checked')].map(x => x.value);
+  const order = document.getElementById('drill-order').value;
+  const skipDone = document.getElementById('drill-skip').checked;
+  const prev = drillState();
+  const done = new Set(prev && prev.results ? Object.keys(prev.results) : []);
+
+  let qs = pool.filter(q => doms.includes(q.domain) && types.includes(q.type || 'single'));
+  if (skipDone) qs = qs.filter(q => !done.has(q.id));
+  if (!qs.length) { toast('没有符合条件的题目，放宽筛选试试'); return; }
+  if (order === 'rand') {
+    for (let i = qs.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [qs[i], qs[j]] = [qs[j], qs[i]];
+    }
+  }
+  const flat = qs.map(drillFlatten);
+  drill = { version: 1, ids: flat.map(q => q.id), idx: 0, answers: {}, results: {}, started: Date.now(), updated: Date.now() };
+  drillSave();
+  _drillBoot(flat, 0);
+}
+
+async function drillResume() {
+  const st = drillState();
+  if (!st || !st.ids || !st.ids.length) { renderDrillSetup(); return; }
+  const pool = await drillLoadPool();
+  const byId = new Map(pool.map(q => [q.id, q]));
+  const flat = st.ids.map(id => byId.get(id)).filter(Boolean).map(drillFlatten);
+  if (!flat.length) { toast('题库已更新，请重新开始'); storage.remove(DRILL_KEY); renderDrillSetup(); return; }
+  drill = st;
+  _drillBoot(flat, Math.min(st.idx || 0, flat.length - 1));
+}
+
+function _drillBoot(flat, idx) {
+  appMode = 'drill';
+  engine = new ExamEngine({ questions: flat, mode: 'drill', timeLimit: 0, allowBack: true });
+  engine.start();
+  Object.entries(drill.answers || {}).forEach(([id, a]) => { if (a !== undefined && a !== null && a !== '') engine.answer(id, a); });
+  engine.jump(idx);
+  const q = engine.current().q;
+  drillRevealed = !!(q && drill.results && drill.results[q.id] !== undefined);
+  document.getElementById('drill-setup').style.display = 'none';
+  document.getElementById('drill-run').style.display = 'block';
+  renderDrill();
+}
+
+function drillAnswerText(q, a) {
+  if (a === null || a === undefined || a === '') return '未答';
+  const t = q.type || 'single';
+  if (t === 'match') {
+    const L = q.leftItems || [], R = q.rightItems || [];
+    return String(a).split(',').map((v, i) => {
+      const li = (v === '' || v === undefined) ? -1 : parseInt(v);
+      return `${R[i] !== undefined ? R[i] : '#' + (i + 1)} → ${li >= 0 && L[li] !== undefined ? L[li] : '空'}`;
+    }).join('；');
+  }
+  if (t === 'lab') return a === 'done' ? '已完成实验' : '未完成';
+  if (t === 'testlet') return '见各子题';
+  if (t === 'fill') return String(a);
+  const opts = q.options || q.optionsEn || [];
+  return String(a).split(',').filter(Boolean).map(k => {
+    const o = opts.find(x => String(x).charAt(0) === k);
+    return o || k;
+  }).join(' / ');
+}
+
+function drillFeedback(q, ans, ok) {
+  const expl = q.explanation ? `<div class="df-expl">${q.explanation}</div>` : '';
+  const corr = (q.type === 'lab') ? '完成实验' : drillAnswerText(q, q.answer);
+  return `<div class="drill-feedback ${ok ? 'ok' : 'bad'}">
+    <div class="df-head">${ok ? '✅ 答对了' : '❌ 答错了'}</div>
+    <div class="df-line">你的答案：${drillAnswerText(q, ans)}</div>
+    <div class="df-line">正确答案：${corr}</div>
+    ${expl}
+  </div>`;
+}
+
+function renderDrill() {
+  if (!drill || !engine) return;
+  const s = engine.current();
+  if (!s.q) return;
+  const q = s.q;
+  const results = drill.results || {};
+  const done = Object.keys(results).length;
+  const ok = Object.values(results).filter(v => v === 1).length;
+  const pct = done ? Math.round((ok / done) * 100) : 0;
+
+  document.getElementById('drill-head').innerHTML = `<div class="drill-progress">
+    <span class="drill-pos">第 ${s.idx + 1} / ${s.total} 题</span>
+    <div class="progress-bar"><div class="progress-fill" id="dpf"></div></div>
+    <span class="drill-score">已答 ${done} · 正确 ${ok} · ${pct}%</span>
+  </div>`;
+  const pf = document.getElementById('dpf');
+  if (pf) pf.style.width = `${((s.idx + 1) / s.total) * 100}%`;
+
+  const ans = engine.getAns(q.id);
+  const revealed = !!(drillRevealed && ans);
+  const okNow = revealed ? engine._isCorrect(q, ans) : false;
+  const t = q.type || 'single';
+  const typeLabel = { single:'单选题', multiple:'多选题', fill:'填空题', drag:'拖拽题', boolean:'判断题',
+                      match:'配对题', testlet:'场景题', lab:'实验题' };
+
+  document.getElementById('drill-body').innerHTML = `<div class="q-card ${revealed ? (okNow ? 'drill-card-ok' : 'drill-card-bad') : ''} ${revealed ? 'drill-locked' : ''}">
+    <div class="q-meta">
+      <span class="domain-badge ${domainClass(q.domain)}">${q.domain}</span>
+      <span style="font-size:11px;color:var(--text-muted);margin-left:6px">${typeLabel[t] || '单选题'}</span>
+    </div>
+    ${qText(q)}
+    ${renderOpts(q, ans)}
+    ${revealed ? drillFeedback(q, ans, okNow) : ''}
+  </div>`;
+
+  if (t === 'fill' && !revealed) {
+    const inp = document.getElementById('fill-input');
+    if (inp) { inp.focus(); inp.addEventListener('keydown', e => { if (e.key === 'Enter') drillCommit(); }); }
+  }
+
+  const needConfirm = !revealed && ['multiple','fill','match','drag','testlet','lab'].includes(t);
+  document.getElementById('drill-foot').innerHTML = `
+    <button class="btn btn-sm" onclick="drillGo(-1)" ${s.idx === 0 ? 'disabled' : ''}>← 上一题</button>
+    ${needConfirm ? `<button class="btn btn-sm btn-primary" onclick="drillCommit()">确认答案</button>` : ''}
+    <button class="btn btn-sm" onclick="drillGo(1)">${s.idx + 1 === s.total ? '完成' : '下一题 →'}</button>
+    <button class="btn btn-sm" onclick="drillExit()">退出</button>`;
+}
+
+/** 确认作答：填空题先把输入框里的文本写回引擎，再判分 */
+function drillCommit() {
+  if (!drill || !engine) return;
+  const q = engine.current().q;
+  if (!q) return;
+  if ((q.type || 'single') === 'fill') {
+    const inp = document.getElementById('fill-input');
+    const v = inp ? inp.value.trim() : '';
+    if (!v) { toast('先输入答案'); return; }
+    engine.answer(q.id, v);
+  }
+  drillReveal();
+}
+
+function drillReveal() {
+  if (!drill || !engine) return;
+  const q = engine.current().q;
+  if (!q) return;
+  const ans = engine.getAns(q.id);
+  if (!ans) { toast('先作答再确认'); return; }
+  drillSyncAnswers();
+  const ok = engine._isCorrect(q, ans);
+  drill.results[q.id] = ok ? 1 : 0;
+  if (!ok) was.batchAdd([engine._makeWrong(q, ans)]);
+  drillSave();
+  drillRevealed = true;
+  renderDrill();
+}
+
+function drillGo(dir) {
+  if (!drill || !engine) return;
+  const s = engine.current();
+  const t = s.idx + dir;
+  if (t < 0) return;
+  if (t >= s.total) { drillFinish(); return; }
+  drillSyncAnswers();
+  engine.jump(t);
+  drill.idx = t;
+  const q = engine.current().q;
+  drillRevealed = !!(q && drill.results && drill.results[q.id] !== undefined);
+  drillSave();
+  renderDrill();
+}
+
+function drillFinish() {
+  const results = drill.results || {};
+  const done = Object.keys(results).length;
+  const ok = Object.values(results).filter(v => v === 1).length;
+  const pct = done ? Math.round((ok / done) * 100) : 0;
+  document.getElementById('drill-body').innerHTML = `<div class="card">
+    <h3 style="margin-bottom:8px">这一轮刷完了</h3>
+    <p style="font-size:14px;color:var(--text-secondary)">共 ${drill.ids.length} 题，作答 ${done} 题，正确 ${ok} 题，正确率 <strong>${pct}%</strong>。</p>
+    <div class="drill-actions">
+      <button class="btn btn-primary" onclick="drillRestartSame()">↻ 再刷一轮</button>
+      <button class="btn" onclick="router.go('/wrong-answers')">❌ 看错题</button>
+      <button class="btn" onclick="drillExit()">返回设置</button>
+    </div>
+  </div>`;
+  document.getElementById('drill-foot').innerHTML = '';
+}
+
+function drillRestartSame() {
+  const prev = drill;
+  if (!prev) return;
+  drill = { version: 1, ids: prev.ids, idx: 0, answers: {}, results: {}, started: Date.now(), updated: Date.now() };
+  drillSave();
+  const pool = drillPoolCache || [];
+  const byId = new Map(pool.map(q => [q.id, q]));
+  const flat = prev.ids.map(id => byId.get(id)).filter(Boolean).map(drillFlatten);
+  _drillBoot(flat, 0);
+}
+
+function drillExit() {
+  drillSyncAnswers();
+  appMode = 'exam';
+  drillRevealed = false;
+  document.getElementById('drill-run').style.display = 'none';
+  document.getElementById('drill-setup').style.display = '';
+  renderDrillSetup();
+}
+
+function drillReset() {
+  confirm('清空刷题进度？', '已答记录和正确率都会重置。', () => {
+    storage.remove(DRILL_KEY);
+    drill = null;
+    renderDrillSetup();
+  });
 }
 
 /* ============================================================
@@ -871,50 +1262,43 @@ function renderOpts(q, selAns) {
   
   let html;
   
-  // ---- match: 拖拽匹配 ----
+  // ---- match: 拖拽配对 ----
   if (t === 'match') {
     const leftItems = q.leftItems || [];
     const rightItems = q.rightItems || [];
-    const matches = selAns ? selAns.split(',') : [];
-    // Build match state: for each right slot, which left index is placed there
-    const placed = {};
-    matches.forEach((li, ri) => { if (li !== '') placed[ri] = parseInt(li); });
+    const placed = matchPlaced(q.id, rightItems.length);
     const usedLeft = new Set(Object.values(placed));
-    
+    const nPlaced = Object.keys(placed).length;
+
     html = '<div class="match-area">';
-    html += '<div class="match-cols"><div class="match-left"><div class="match-col-header">选项</div>';
+    html += '<div class="match-cols"><div class="match-left">'
+      + '<div class="match-col-header">选项 · 拖到右侧</div><div class="match-bank">';
     leftItems.forEach((item, i) => {
       const isUsed = usedLeft.has(i);
-      // Show the matched description name if placed
-      let matchedTo = '';
-      if (isUsed) {
-        for (const [ri, li] of Object.entries(placed)) {
-          if (li === i) { matchedTo = rightItems[parseInt(ri)]; break; }
-        }
-      }
-      html += `<div class="match-item ${isUsed?'used':''}">${item}${isUsed ? '<br><span class="match-matched">→ '+matchedTo+'</span>' : ''}</div>`;
+      const picked = _matchPick === i;
+      html += `<div class="match-item match-chip ${isUsed ? 'used' : ''} ${picked ? 'sel' : ''}"
+        data-li="${i}" draggable="${isUsed ? 'false' : 'true'}"
+        ondragstart="matchDragStart(event,${i})" ondragend="matchDragEnd(event)"
+        onclick="matchPick(${i})">${item}</div>`;
     });
-    html += '</div><div class="match-right"><div class="match-col-header">请为每条描述选择对应的选项</div>';
+    html += '</div></div><div class="match-right"><div class="match-col-header">描述 · 放到这里</div>';
     rightItems.forEach((item, i) => {
       const li = placed[i];
-      html += `<div class="match-slot">
+      html += `<div class="match-slot" data-ri="${i}"
+          ondragover="matchDragOver(event,this)" ondragleave="matchDragLeave(event,this)"
+          ondrop="matchDrop(event,this,${i})" onclick="matchSlotClick(${i})">
         <div class="match-desc">${item}</div>
-        <select class="match-select" data-q="${q.id}" data-ri="${i}" onchange="matchSelect(this)">
-          <option value="">-- 请选择 --</option>
-          ${leftItems.map((liItem, liIdx) => {
-            const selected = placed[i] === liIdx ? 'selected' : '';
-            const disabled = usedLeft.has(liIdx) && placed[i] !== liIdx ? 'disabled' : '';
-            return `<option value="${liIdx}" ${selected} ${disabled}>${liItem}</option>`;
-          }).join('')}
-        </select>
+        <div class="match-drop ${li !== undefined ? 'filled' : ''}">${li !== undefined
+          ? `<span class="match-placed" onclick="matchUnplace(event,${i})">${leftItems[li]}<span class="match-x">✕</span></span>`
+          : '<span class="match-hint">拖到这里</span>'}</div>
       </div>`;
     });
     html += '</div></div>';
-    html += `<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
-      <span style="font-size:12px;color:var(--text-muted)">为每条描述从下拉框中选择对应的选项</span>
-      <button class="btn btn-sm" onclick="resetMatch('${q.id}')">重置</button>
-    </div>`;
-    
+    html += `<div class="match-foot">
+      <span class="text-muted" style="font-size:12px">已配对 ${nPlaced}/${rightItems.length} · 拖拽，或先点选项再点描述</span>
+      <button class="btn btn-sm" onclick="resetMatch('${q.id}')">↺ 重置</button>
+    </div></div>`;
+
   // ---- testlet: 场景题 ----
   } else if (t === 'testlet') {
     const scenario = q.scenario || '';
@@ -1042,10 +1426,10 @@ function labVerify(id) {
   LAB_RES[id] = res;
   const allOk = res.length > 0 && res.every(r => r.ok);
   engine.answer(id, allOk ? 'done' : '');
-  renderQ();
+  rerender();
 }
 
-function labMark(id, v) { engine.answer(id, v === 'done' ? 'done' : ''); renderQ(); }
+function labMark(id, v) { engine.answer(id, v === 'done' ? 'done' : ''); rerender(); }
 
 function updateStorageSize() {
   const st = storage.stats();
@@ -1118,6 +1502,7 @@ window.addEventListener('page-change', (e) => {
       document.getElementById('mock-list').style.display = 'none';
       document.getElementById('mock-exam').style.display = 'block';
       document.getElementById('exam-name').textContent = `错题重练 (${curQs.length} 题)`;
+      appMode = 'exam';
       engine = new ExamEngine({ questions: curQs, mode: 'wrong-review', timeLimit: 0, allowBack: true });
       engine.start();
       renderQ();

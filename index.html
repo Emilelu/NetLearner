@@ -8,7 +8,7 @@
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<link rel="stylesheet" href="assets/css/main.css?v=5.0">
+<link rel="stylesheet" href="assets/css/main.css?v=5.1">
 </head>
 <body>
 
@@ -18,6 +18,7 @@
     <a class="nav-link active" data-page="page-home" onclick="router.go('/')">首页</a>
     <a class="nav-link" data-page="page-level-test" onclick="router.go('/level-test')">水平测试</a>
     <a class="nav-link" data-page="page-exam" onclick="router.go('/exam')">模拟考试</a>
+    <a class="nav-link" data-page="page-drill" onclick="router.go('/drill')">刷题</a>
     <a class="nav-link" data-page="page-wrong-answers" onclick="router.go('/wrong-answers')">错题本</a>
     <a class="nav-link" data-page="page-planner" onclick="router.go('/planner')">学习计划</a>
     <a class="nav-link" data-page="page-settings" onclick="router.go('/settings')">设置</a>
@@ -39,6 +40,7 @@
       </div>
       <div class="btn-wrap">
         <button class="btn btn-primary" onclick="router.go('/level-test')">开始水平测试</button>
+        <button class="btn" onclick="router.go('/drill')">开始刷题</button>
         <button class="btn" onclick="router.go('/exam')">模拟考试</button>
       </div>
     </div>
@@ -46,6 +48,7 @@
       <div class="card card-feature" onclick="router.go('/level-test')"><div class="icon">▣</div><h3>水平测试</h3><p>快速摸底·生成学习计划</p></div>
       <div class="card card-feature" onclick="router.go('/exam')"><div class="icon">◷</div><h3>模拟考试</h3><p>全真模考·贴近真实考试</p></div>
       <div class="card card-feature" onclick="router.go('/wrong-answers')"><div class="icon">✕</div><h3>错题本</h3><p>自动收录针对性重练</p></div>
+      <div class="card card-feature" onclick="router.go('/drill')"><div class="icon">✎</div><h3>刷题模式</h3><p>全题库·即时解析</p></div>
       <div class="card card-feature" onclick="router.go('/planner')"><div class="icon">⊞</div><h3>学习计划</h3><p>根据测评生成计划</p></div>
     </div>
     <div id="home-stats" style="margin-top:8px"></div>
@@ -132,6 +135,22 @@
           <div class="sheet" id="sheet-grid"></div>
         </div>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- DRILL -->
+<div id="page-drill" class="page">
+  <div class="container">
+    <div style="margin-bottom:12px">
+      <h2>刷题模式</h2>
+      <p class="text-muted" style="font-size:13px">全题库 · 不限时 · 答完立刻看对错和解析 · 进度自动保存</p>
+    </div>
+    <div id="drill-setup"></div>
+    <div id="drill-run" style="display:none">
+      <div id="drill-head" style="margin-bottom:10px"></div>
+      <div id="drill-body"></div>
+      <div id="drill-foot" class="drill-foot"></div>
     </div>
   </div>
 </div>
@@ -244,11 +263,11 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="assets/js/storage.js?v=5.0"></script>
-<script src="assets/js/router.js?v=5.0"></script>
-<script src="assets/js/exam-engine.js?v=5.0"></script>
-<script src="assets/js/wrong-answer-service.js?v=5.0"></script>
-<script src="assets/js/planner-generator.js?v=5.0"></script>
-<script src="assets/js/app.js?v=5.0"></script>
+<script src="assets/js/storage.js?v=5.1"></script>
+<script src="assets/js/router.js?v=5.1"></script>
+<script src="assets/js/exam-engine.js?v=5.1"></script>
+<script src="assets/js/wrong-answer-service.js?v=5.1"></script>
+<script src="assets/js/planner-generator.js?v=5.1"></script>
+<script src="assets/js/app.js?v=5.1"></script>
 </body>
 </html>

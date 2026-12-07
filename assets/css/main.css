@@ -375,3 +375,56 @@ code { background: var(--bg-secondary); padding: 2px 6px; border-radius: 4px; fo
 .lab-checks li { font-size: 14px; margin: 4px 0; }
 .lab-checks li.ok { color: var(--green, #16a34a); }
 .lab-checks li.bad { color: var(--red, #dc2626); }
+
+/* ---- 配对题拖拽板 ---- */
+.match-bank { display: flex; flex-direction: column; gap: 7px; }
+.match-chip { cursor: grab; user-select: none; }
+.match-chip.dragging { opacity: 0.45; cursor: grabbing; }
+.match-chip.used { display: none; }
+.match-drop { min-height: 40px; padding: 6px 10px; border: 1px dashed var(--border); border-radius: var(--radius-sm); background: var(--bg-input); display: flex; align-items: center; }
+.match-drop.filled { border-style: solid; border-color: var(--green); background: rgba(102,187,106,0.10); }
+.match-slot.drop-hover .match-drop { border-color: var(--blue); background: rgba(79,195,247,0.14); }
+.match-hint { font-size: 12px; color: var(--text-muted); }
+.match-placed { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.match-x { color: var(--red); font-size: 12px; }
+.match-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+/* ---- 刷题模式 ---- */
+.drill-row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.drill-row:last-of-type { border-bottom: 0; }
+.drill-lbl { width: 62px; flex-shrink: 0; font-size: 13px; color: var(--text-muted); padding-top: 6px; }
+.drill-val { font-size: 14px; padding-top: 5px; }
+.drill-note { font-size: 12px; color: var(--text-muted); margin-top: 10px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid var(--border); border-radius: 999px; font-size: 12px; cursor: pointer; background: var(--bg-card); }
+.chip input { margin: 0; }
+.chip em { font-style: normal; color: var(--text-muted); }
+.drill-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.drill-progress { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.drill-progress .progress-bar { flex: 1; }
+.drill-score { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+.drill-foot { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
+.drill-feedback { margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid; font-size: 13px; line-height: 1.7; }
+.drill-feedback.ok { border-color: var(--green); background: rgba(102,187,106,0.08); }
+.drill-feedback.bad { border-color: var(--red); background: rgba(239,83,80,0.08); }
+.df-head { font-weight: 700; margin-bottom: 6px; }
+.df-line { margin: 2px 0; }
+.df-expl { margin-top: 8px; color: var(--text-secondary); }
+.drill-locked .option, .drill-locked .match-area, .drill-locked .drag-list,
+.drill-locked .fill-input, .drill-locked .testlet-q, .drill-locked .lab-box { pointer-events: none; }
+.drill-card-ok { border-color: var(--green) !important; }
+.drill-card-bad { border-color: var(--red) !important; }
+
+/* ---- 窄屏：导航不折行、配对板改上下两段 ---- */
+@media (max-width: 760px) {
+  .nav { padding: 0 12px; height: auto; min-height: 48px; overflow-x: auto; }
+  .nav-brand { margin-right: 10px; font-size: 16px; }
+  .nav-links { flex-wrap: nowrap; }
+  .nav-link { padding: 6px 8px; font-size: 12px; white-space: nowrap; }
+  .match-cols { flex-direction: column; }
+  .match-bank { flex-direction: row; flex-wrap: wrap; }
+  .match-chip { flex: 1 1 46%; }
+  .match-drop { min-height: 36px; }
+  .drill-row { flex-direction: column; gap: 6px; }
+  .drill-lbl { padding-top: 0; }
+}
